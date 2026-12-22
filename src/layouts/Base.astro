@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, istdLine, whereLine } from '../data/site.js';
+import { site, istdLine, whereLine, telHref } from '../data/site.js';
 import { baseGraph } from '../data/schema.js';
 import { towns, celebrations } from '../data/content.js';
 
@@ -67,7 +67,8 @@ const contactBits = [site.phone, site.email].filter(Boolean);
         <b class="fm">{site.name}</b>
         <span class="mute">Wedding, ballroom and Latin dance lessons with {site.person}, {whereLine()}. {site.yearsTeaching} years teaching. {istdLine()}.</span>
         {site.streetAddress && <span class="mute">{site.streetAddress}, {site.city}, {site.region} {site.postalCode}</span>}
-        {contactBits.length > 0 && <span class="mute">{contactBits.join(' · ')}</span>}
+        {site.phone && <a href={telHref()}>{site.phone}</a>}
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
       </div>
       <div class="c">
         <b>Lessons</b>

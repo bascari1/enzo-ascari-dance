@@ -11,8 +11,8 @@ export const site = {
   region: 'NJ',
   streetAddress: '', // TODO: studio street address (leave empty to hide it)
   postalCode: '', // TODO
-  phone: '', // TODO: e.g. '(609) 555-0142' (leave empty to hide it)
-  email: '', // TODO: e.g. 'enzo@enzoascaridance.com'
+  phone: '(908) 433-2274', // must match the Google Business Profile exactly
+  email: 'skip234and1@gmail.com',
   istdTitle: '', // TODO: his exact Imperial Society rank, e.g. 'Fellow'. Empty shows "highest rank".
   yearsTeaching: '50+',
   istdYears: 40,
@@ -55,3 +55,6 @@ export function istdLine() {
 export function whereLine() {
   return `at your home, your venue or a studio near you, anywhere in central New Jersey as far south as ${site.southernLimit}, or remotely on ${site.remote}`;
 }
+
+// tel: link form of the phone number
+export const telHref = () => 'tel:+1' + site.phone.replace(/\D/g, '');
