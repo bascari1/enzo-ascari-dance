@@ -13,7 +13,7 @@ const address = () => ({
 });
 
 export function baseGraph(areaServed = []) {
-  const sameAs = Object.values(site.social).filter(Boolean);
+  const sameAs = Object.values(site.profiles).filter(Boolean);
   return [
     {
       '@type': 'WebSite',

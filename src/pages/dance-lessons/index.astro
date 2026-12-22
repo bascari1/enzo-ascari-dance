@@ -7,17 +7,17 @@ import { site } from '../../data/site.js';
 import { crumbsSchema } from '../../data/schema.js';
 
 const path = '/dance-lessons/';
-const desc = `Enzo Ascari teaches wedding, ballroom and Latin dance lessons in ${site.city}, NJ for couples across ${site.counties.join(', ')} counties, with Zoom lessons for anyone farther away.`;
+const desc = `Enzo Ascari teaches wedding, ballroom and Latin dance lessons in person in Hamilton and Allenhurst, NJ, for couples across ${site.counties.join(', ')} counties as far south as Cherry Hill. Anyone farther away can take remote lessons on Google Meet.`;
 const byCounty = [...new Set(towns.map((t) => t.county))].map((c) => [c, towns.filter((t) => t.county === c)]);
 ---
 <Base title="Where Enzo Teaches" description={desc} path={path} schema={[crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Where Enzo teaches', href: path }])]}>
-  <PageHead crumbs={[{ name: 'Where Enzo teaches' }]} title="Dance lessons across central and South Jersey" lede={desc} />
+  <PageHead crumbs={[{ name: 'Where Enzo teaches' }]} title="Dance lessons across central New Jersey" lede={desc} />
   <section>
     <div class="w sec">
       <div class="counties">
         {byCounty.map(([c, list]) => (
           <div class="stack"><h2 class="h3">{c} County</h2>
-            <ul class="tl">{list.map((t) => <li><a href={`/dance-lessons/${t.slug}/`}>{t.name}</a><span>{t.slug === 'hamilton-nj' ? 'Studio' : `About ${t.driveMin} min`}</span></li>)}</ul></div>
+            <ul class="tl">{list.map((t) => <li><a href={`/dance-lessons/${t.slug}/`}>{t.name}</a><span>{t.driveMin === 0 ? 'Lessons here' : `${t.driveMin} min to ${t.near}`}</span></li>)}</ul></div>
         ))}
       </div>
     </div>

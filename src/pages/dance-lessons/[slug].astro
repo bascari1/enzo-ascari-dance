@@ -13,12 +13,12 @@ export function getStaticPaths() {
   return towns.map((town) => ({ params: { slug: town.slug }, props: { town } }));
 }
 const { town } = Astro.props;
-const here = town.slug === 'hamilton-nj';
+const here = town.driveMin === 0;
 const path = `/dance-lessons/${town.slug}/`;
 const where = `${town.name}, NJ`;
-const desc = `Wedding first dance, ballroom and Latin dance lessons for ${where} couples with Enzo Ascari, ${site.yearsTeaching} years teaching. ${here ? 'Studio in Hamilton' : `About ${town.driveMin} minutes from the Hamilton studio`}, Zoom available. From $${prices.essentials.price}.`;
+const desc = `Wedding first dance, ballroom and Latin dance lessons for ${where} couples with Enzo Ascari, ${site.yearsTeaching} years teaching. ${here ? `Lessons right here in ${town.name}` : `About ${town.driveMin} minutes from lessons in ${town.near}`}, or on Google Meet. From $${prices.essentials.price}.`;
 const faqs = [
-  [`Where are lessons for ${town.name} couples held?`, here ? `At Enzo's studio in ${site.city}, NJ.` : `At Enzo's studio in ${site.city}, NJ, about ${town.driveMin} minutes from ${town.name}. Zoom lessons are available between in-person sessions.`],
+  [`Where are lessons for ${town.name} couples held?`, here ? `In person in ${town.name}, NJ, or remotely on Google Meet.` : `In person in ${town.near}, NJ, about ${town.driveMin} minutes from ${town.name}, or remotely on Google Meet. Enzo also teaches in ${site.locations.find((l) => l !== town.near)}.`],
   [`How much are wedding dance lessons near ${town.name}?`, `First-dance packages start at $${prices.essentials.price} for ${prices.essentials.lessons} private lessons with custom choreography. Single private lessons are $${prices.private}.`],
   ['Do you teach complete beginners?', "Yes. Most of Enzo's wedding couples start with no experience."],
 ];
@@ -38,8 +38,8 @@ const schema = [
     ctaHref="/contact/?interest=Wedding%20first%20dance"
   >
     <dl class="facts tf">
-      <dt>Studio</dt><dd>{site.city}, NJ{!here && ` · about ${town.driveMin} minutes from ${town.name}`}</dd>
-      <dt>Lessons</dt><dd>Private {prices.lessonMinutes}-minute lessons in person or on Zoom</dd>
+      <dt>Nearest lessons</dt><dd>{town.near}, NJ{!here && ` · about ${town.driveMin} minutes from ${town.name}`}</dd>
+      <dt>Lessons</dt><dd>Private {prices.lessonMinutes}-minute lessons, in person or on Google Meet</dd>
       <dt>Wedding packages</dt><dd>From ${prices.essentials.price} with custom choreography</dd>
     </dl>
   </PageHead>

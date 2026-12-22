@@ -12,8 +12,8 @@ npm run build    # production build into dist/
 
 | What | File |
 |---|---|
-| Phone, email, address, Imperial Society title, social links | `src/data/site.js` |
-| Prices and the monthly social (day, time, capacity, ticket price) | `src/data/site.js` |
+| Phone, email, address, Imperial Society title, profile links, lesson locations | `src/data/site.js` |
+| Prices | `src/data/site.js` |
 | Town pages, celebration dances, videos, FAQs | `src/data/content.js` |
 | First-dance song guide | `src/data/songs.js` |
 | Colors and fonts | `src/styles/global.css` |
@@ -35,7 +35,7 @@ Turn on email notifications there: **Site configuration → Notifications → Fo
 ## Launch checklist
 
 - [ ] Buy `enzoascaridance.com` (and `enzoascari.com`, redirected) and connect it in Netlify
-- [ ] Fill every `TODO` in `src/data/site.js` (phone, email, address, Imperial Society title, social ticket price)
+- [ ] Fill every `TODO` in `src/data/site.js` (phone, email, address, Imperial Society title)
 - [ ] Enzo reviews the song guide and the About text
 - [ ] Set up form email notifications in Netlify
 - [ ] Create or update the Google Business Profile with the exact same name, address and phone

@@ -12,7 +12,7 @@ import { faqSchema, crumbsSchema, serviceSchema } from '../data/schema.js';
 
 const path = '/wedding-dance-lessons/';
 const title = 'Wedding First Dance Lessons in New Jersey';
-const desc = `Custom wedding first dance choreography in ${site.city}, NJ with Enzo Ascari. ${prices.essentials.lessons} lessons from $${prices.essentials.price}, practice videos, DJ song edit. Beginners welcome. Zoom available.`;
+const desc = `Custom wedding first dance choreography in central NJ with Enzo Ascari. ${prices.essentials.lessons} lessons from $${prices.essentials.price}, practice videos, DJ song edit. Beginners welcome. In person or on Google Meet.`;
 const schema = [
   serviceSchema({ name: 'Wedding first dance lessons and choreography', description: desc, path }),
   faqSchema(weddingFaqs),
@@ -23,7 +23,7 @@ const schema = [
   <PageHead
     crumbs={[{ name: 'Wedding dance lessons' }]}
     title="Wedding first dance lessons in New Jersey"
-    lede={`Enzo Ascari choreographs your first dance to your song and teaches it in ${prices.essentials.lessons} or ${prices.signature.lessons} private lessons in ${site.city}, NJ. Packages start at $${prices.essentials.price}, include a practice video after every lesson, and work for couples who have never danced.`}
+    lede={`Enzo Ascari choreographs your first dance to your song and teaches it in ${prices.essentials.lessons} or ${prices.signature.lessons} private lessons, in person in Hamilton or Allenhurst, NJ or on Google Meet. Packages start at $${prices.essentials.price}, include a practice video after every lesson, and work for couples who have never danced.`}
     ctaText="Plan your first dance"
     ctaHref="/contact/?interest=Wedding%20first%20dance"
   />

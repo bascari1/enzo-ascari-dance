@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import SocialBand from '../components/SocialBand.astro';
 import Faq from '../components/Faq.astro';
 import BookForm from '../components/BookForm.astro';
 import Films from '../components/Films.astro';
@@ -10,7 +9,7 @@ import { couplesFaqs } from '../data/content.js';
 import { faqSchema, crumbsSchema, serviceSchema } from '../data/schema.js';
 
 const path = '/couples-dance-lessons/';
-const desc = `Private ballroom dance lessons for couples in ${site.city}, NJ with Enzo Ascari. Date nights, anniversaries and gift certificates. $${prices.private} per ${prices.lessonMinutes}-minute lesson.`;
+const desc = `Private ballroom dance lessons for couples in central NJ with Enzo Ascari. Date nights, anniversaries and gift certificates. $${prices.private} per ${prices.lessonMinutes}-minute lesson.`;
 const schema = [
   serviceSchema({ name: 'Couples ballroom dance lessons', description: desc, path }),
   faqSchema(couplesFaqs),
@@ -23,11 +22,11 @@ const dances = [
   ['Cha-cha', 'Playful and upbeat, and easier than it looks.'],
 ];
 ---
-<Base title="Couples Dance Lessons in Hamilton, NJ" description={desc} path={path} schema={schema}>
+<Base title="Couples Dance Lessons in Central NJ" description={desc} path={path} schema={schema}>
   <PageHead
     crumbs={[{ name: 'Couples dance lessons' }]}
     title="Keep the spark alive: dance lessons for couples"
-    lede={`Private ballroom lessons for couples who want a new date night, an anniversary surprise, or a reason to dance in the kitchen again. Lessons with Enzo Ascari are $${prices.private} for ${prices.lessonMinutes} minutes in ${site.city}, NJ, and no experience is needed.`}
+    lede={`Private ballroom lessons for couples who want a new date night, an anniversary surprise, or a reason to dance in the kitchen again. Lessons with Enzo Ascari are $${prices.private} for ${prices.lessonMinutes} minutes, in Hamilton, Allenhurst or on Google Meet, and no experience is needed.`}
     ctaText="Book a couples lesson"
     ctaHref="/contact/?interest=Couples%20lessons"
   />
@@ -43,12 +42,11 @@ const dances = [
     <div class="w sec split">
       <h2>Give the gift of dance</h2>
       <div class="prose">
-        <p>A gift certificate for private lessons or a night at the monthly dance social makes an anniversary, holiday or Valentine's Day gift that you get to enjoy together. Adult children often give lessons to their parents.</p>
+        <p>A gift certificate for private lessons makes an anniversary, holiday or Valentine's Day gift that you get to enjoy together. Adult children often give lessons to their parents.</p>
         <div class="cta"><a class="btn" href="/contact/?interest=Gift%20certificate">Ask about a gift certificate</a></div>
       </div>
     </div>
   </section>
-  <SocialBand />
   <Films heading="It's never too late to start" sub="Enzo still dances with his students, including one who is 90." />
   <Faq faqs={couplesFaqs} heading="Questions couples ask" />
   <BookForm interest="Couples lessons" />

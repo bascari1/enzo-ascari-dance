@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import SocialBand from '../components/SocialBand.astro';
 import Faq from '../components/Faq.astro';
 import BookForm from '../components/BookForm.astro';
 import { site, prices } from '../data/site.js';
@@ -9,7 +8,7 @@ import { latinFaqs } from '../data/content.js';
 import { faqSchema, crumbsSchema, serviceSchema } from '../data/schema.js';
 
 const path = '/salsa-bachata-lessons/';
-const desc = `Private salsa, bachata and Latin dance lessons in ${site.city}, NJ with Latin dance master Enzo Ascari. Singles and couples welcome. $${prices.private} per lesson.`;
+const desc = `Private salsa, bachata and Latin dance lessons in central NJ with Latin dance master Enzo Ascari. Singles and couples welcome. $${prices.private} per lesson.`;
 const schema = [
   serviceSchema({ name: 'Salsa and bachata dance lessons', description: desc, path }),
   faqSchema(latinFaqs),
@@ -22,11 +21,11 @@ const styles = [
   ['Rumba', 'The slow, romantic Latin ballroom dance, great for wedding ballads.'],
 ];
 ---
-<Base title="Salsa & Bachata Lessons in Hamilton, NJ" description={desc} path={path} schema={schema}>
+<Base title="Salsa & Bachata Lessons in Central NJ" description={desc} path={path} schema={schema}>
   <PageHead
     crumbs={[{ name: 'Salsa and bachata lessons' }]}
     title="Salsa and bachata lessons with a Latin dance master"
-    lede={`Learn salsa, bachata, cha-cha and rumba in private ${prices.lessonMinutes}-minute lessons with Enzo Ascari in ${site.city}, NJ. Singles, couples and friends are welcome, and lessons are $${prices.private}.`}
+    lede={`Learn salsa, bachata, cha-cha and rumba in private ${prices.lessonMinutes}-minute lessons with Enzo Ascari, in Hamilton, Allenhurst or on Google Meet. Singles, couples and friends are welcome, and lessons are $${prices.private}.`}
     ctaText="Start with Latin"
     ctaHref="/contact/?interest=Salsa%20and%20bachata"
   />
@@ -45,7 +44,6 @@ const styles = [
       </div>
     </div>
   </section>
-  <SocialBand />
   <Faq faqs={latinFaqs} heading="Latin dance questions" />
   <BookForm interest="Salsa and bachata" />
 </Base>

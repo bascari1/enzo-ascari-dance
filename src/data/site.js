@@ -17,8 +17,12 @@ export const site = {
   yearsTeaching: '50+',
   istdYears: 40,
   replyTime: 'within a day',
+  // In-person lesson locations, the southern edge of in-person lessons, and the remote option.
+  locations: ['Hamilton', 'Allenhurst'],
+  southernLimit: 'Cherry Hill',
+  remote: 'Google Meet',
   counties: ['Mercer', 'Monmouth', 'Ocean', 'Middlesex', 'Burlington', 'Camden'],
-  social: {
+  profiles: {
     // TODO: add profile URLs once they exist; empty ones are hidden
     google: '',
     theknot: '',
@@ -40,43 +44,14 @@ export const prices = {
   lessonMinutes: 45,
 };
 
-// The monthly social: second Friday of each month. Dates are worked out automatically.
-export const social = {
-  enabled: true,
-  weekday: 5, // Friday
-  nth: 2, // second
-  start: '19:00',
-  end: '21:30',
-  timeLabel: '7 to 9:30 pm',
-  capacity: 14,
-  price: null, // TODO: price per person, e.g. 30. null hides the price.
-  place: 'Hamilton, NJ',
-};
-
 export function istdLine() {
   return site.istdTitle
     ? `${site.istdTitle}, Imperial Society of Teachers of Dancing`
     : 'Imperial Society of Teachers of Dancing, highest rank';
 }
 
-// Next N dates of the monthly social, from today.
-export function nextSocials(n = 3, from = new Date()) {
-  const out = [];
-  let y = from.getFullYear();
-  let m = from.getMonth();
-  while (out.length < n) {
-    const first = new Date(y, m, 1);
-    const offset = (social.weekday - first.getDay() + 7) % 7;
-    const d = new Date(y, m, 1 + offset + 7 * (social.nth - 1));
-    const today = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-    if (d >= today) out.push(d);
-    m++;
-    if (m > 11) { m = 0; y++; }
-  }
-  return out;
-}
 
-export function isoDate(d) {
-  const p = (x) => String(x).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+// One sentence used wherever the site says where lessons happen.
+export function whereLine() {
+  return `in person in ${site.locations.join(' and ')}, across central New Jersey as far south as ${site.southernLimit}, or remotely on ${site.remote}`;
 }

@@ -1,21 +1,24 @@
 // Towns, celebration dances, videos and FAQs. Edit text here; pages update on the next deploy.
 
-// driveMin is the approximate drive to the Hamilton studio. Add real local detail
-// (venues he has taught couples for, local students) to `local` over time:
+// near is the closer lesson location (Hamilton or Allenhurst); driveMin is the approximate drive to it.
+// Add real local detail (venues he has taught couples for, local students) to `local` over time:
 // that is what makes these pages rank.
 export const towns = [
-  { slug: 'hamilton-nj', name: 'Hamilton', county: 'Mercer', driveMin: 5, local: 'The studio is right here in Hamilton, so lessons are close to home for couples anywhere in the township.' },
-  { slug: 'trenton-nj', name: 'Trenton', county: 'Mercer', driveMin: 10, local: 'Trenton couples are about ten minutes from the Hamilton studio.' },
-  { slug: 'robbinsville-nj', name: 'Robbinsville', county: 'Mercer', driveMin: 10, local: 'Robbinsville is a short hop down the road from the Hamilton studio.' },
-  { slug: 'lawrenceville-nj', name: 'Lawrenceville', county: 'Mercer', driveMin: 15, local: 'Couples in Lawrence Township can reach the Hamilton studio in about fifteen minutes.' },
-  { slug: 'west-windsor-nj', name: 'West Windsor', county: 'Mercer', driveMin: 20, local: 'West Windsor and Princeton Junction couples are around twenty minutes from the studio.' },
-  { slug: 'princeton-nj', name: 'Princeton', county: 'Mercer', driveMin: 25, local: 'Princeton couples are about twenty-five minutes from lessons in Hamilton.' },
-  { slug: 'freehold-nj', name: 'Freehold', county: 'Monmouth', driveMin: 35, local: 'Freehold is about thirty-five minutes from the studio, and Zoom lessons are an option between in-person sessions.' },
-  { slug: 'moorestown-nj', name: 'Moorestown', county: 'Burlington', driveMin: 35, local: 'Moorestown couples are about thirty-five minutes from Hamilton.' },
-  { slug: 'cherry-hill-nj', name: 'Cherry Hill', county: 'Camden', driveMin: 40, local: 'Cherry Hill couples are about forty minutes away. Many mix in-person lessons with Zoom practice sessions.' },
-  { slug: 'red-bank-nj', name: 'Red Bank', county: 'Monmouth', driveMin: 45, local: 'Red Bank and coastal Monmouth couples are around forty-five minutes from the studio, with Zoom lessons for the weeks in between.' },
-  { slug: 'toms-river-nj', name: 'Toms River', county: 'Ocean', driveMin: 45, local: 'Toms River is about forty-five minutes away. Enzo has long taught students at the Jersey Shore.' },
-  { slug: 'brick-nj', name: 'Brick', county: 'Ocean', driveMin: 45, local: 'Brick couples are about forty-five minutes from the studio, with Zoom available for practice weeks.' },
+  { slug: 'hamilton-nj', name: 'Hamilton', county: 'Mercer', near: 'Hamilton', driveMin: 0, local: 'Hamilton is one of the two places Enzo teaches in person.' },
+  { slug: 'trenton-nj', name: 'Trenton', county: 'Mercer', near: 'Hamilton', driveMin: 10, local: 'Trenton couples are about ten minutes from lessons in Hamilton.' },
+  { slug: 'robbinsville-nj', name: 'Robbinsville', county: 'Mercer', near: 'Hamilton', driveMin: 10, local: 'Robbinsville is a short drive from lessons in Hamilton.' },
+  { slug: 'lawrenceville-nj', name: 'Lawrenceville', county: 'Mercer', near: 'Hamilton', driveMin: 15, local: 'Couples in Lawrence Township are about fifteen minutes from lessons in Hamilton.' },
+  { slug: 'west-windsor-nj', name: 'West Windsor', county: 'Mercer', near: 'Hamilton', driveMin: 20, local: 'West Windsor and Princeton Junction couples are around twenty minutes from Hamilton.' },
+  { slug: 'princeton-nj', name: 'Princeton', county: 'Mercer', near: 'Hamilton', driveMin: 25, local: 'Princeton couples are about twenty-five minutes from lessons in Hamilton.' },
+  { slug: 'allenhurst-nj', name: 'Allenhurst', county: 'Monmouth', near: 'Allenhurst', driveMin: 0, local: 'Allenhurst is one of the two places Enzo teaches in person, right at the Jersey Shore.' },
+  { slug: 'asbury-park-nj', name: 'Asbury Park', county: 'Monmouth', near: 'Allenhurst', driveMin: 5, local: 'Asbury Park couples are about five minutes from lessons in Allenhurst.' },
+  { slug: 'long-branch-nj', name: 'Long Branch', county: 'Monmouth', near: 'Allenhurst', driveMin: 10, local: 'Long Branch is about ten minutes from lessons in Allenhurst.' },
+  { slug: 'red-bank-nj', name: 'Red Bank', county: 'Monmouth', near: 'Allenhurst', driveMin: 20, local: 'Red Bank couples are about twenty minutes from lessons in Allenhurst.' },
+  { slug: 'freehold-nj', name: 'Freehold', county: 'Monmouth', near: 'Allenhurst', driveMin: 25, local: 'Freehold sits between both lesson locations, about twenty-five minutes from Allenhurst.' },
+  { slug: 'brick-nj', name: 'Brick', county: 'Ocean', near: 'Allenhurst', driveMin: 25, local: 'Brick couples are about twenty-five minutes from lessons in Allenhurst.' },
+  { slug: 'toms-river-nj', name: 'Toms River', county: 'Ocean', near: 'Allenhurst', driveMin: 35, local: 'Toms River is about thirty-five minutes from lessons in Allenhurst.' },
+  { slug: 'moorestown-nj', name: 'Moorestown', county: 'Burlington', near: 'Hamilton', driveMin: 35, local: 'Moorestown is within Enzo\'s in-person area, about thirty-five minutes from Hamilton.' },
+  { slug: 'cherry-hill-nj', name: 'Cherry Hill', county: 'Camden', near: 'Hamilton', driveMin: 40, local: 'Cherry Hill is the southern edge of where Enzo teaches in person. Couples farther south can take remote lessons on Google Meet.' },
 ];
 
 export const celebrations = [
@@ -33,7 +36,7 @@ export const celebrations = [
     short: 'Father-daughter dances and choreographed entrances.',
     h1: 'Sweet 16 dance choreography',
     intro: 'A sweet 16 often has a father-daughter dance, a choreographed entrance or a group number with friends. Enzo builds each one to the song and the dancers, whatever their experience.',
-    points: ['Father-daughter dance', 'Choreographed entrance', 'Group dance with friends', 'Lessons in Hamilton or on Zoom'],
+    points: ['Father-daughter dance', 'Choreographed entrance', 'Group dance with friends', 'Lessons in person or on Google Meet'],
   },
   {
     slug: 'bar-bat-mitzvah-dances',
@@ -41,7 +44,7 @@ export const celebrations = [
     short: 'Parent dances and family numbers for the celebration.',
     h1: 'Bar and bat mitzvah dance lessons',
     intro: 'Parent and child dances and family numbers are a highlight of many bar and bat mitzvahs. Enzo teaches a routine that fits the song and the family, so everyone enjoys the moment instead of worrying about the steps.',
-    points: ['Mother-son and father-daughter dances', 'Family or group numbers', 'Simple routines for first-time dancers', 'Lessons in Hamilton or on Zoom'],
+    points: ['Mother-son and father-daughter dances', 'Family or group numbers', 'Simple routines for first-time dancers', 'Lessons in person or on Google Meet'],
   },
   {
     slug: 'parent-dances',
@@ -67,19 +70,19 @@ export const weddingFaqs = [
   ['What dance style fits our song?', "It depends on the song's rhythm. Songs that count in threes suit a waltz, slow ballads in fours suit a rumba or a sway, and swing songs suit a foxtrot. Try the song finder, or send Enzo your song."],
   ['Should we shorten our song?', 'Usually, yes. Most couples dance to about two to two and a half minutes. Signature packages include a trimmed song edit and cue notes for your DJ or band.'],
   ['Can we practice in a wedding dress?', 'Yes, and you should for at least one lesson. Bring the shoes you will wear and the dress or a long skirt, so turns and dips are planned around the gown.'],
-  ['Where are lessons held?', 'Private lessons and the monthly dance social are in Hamilton, NJ. Couples at the Jersey Shore, in South Jersey or farther away can book lessons on Zoom.'],
+  ['Where are lessons held?', 'In person in Hamilton or Allenhurst, anywhere in central New Jersey as far south as Cherry Hill. Couples farther away can take remote lessons on Google Meet.'],
 ];
 
 export const couplesFaqs = [
   ["We've never danced together. Where do we start?", 'With one private lesson. Enzo starts with posture, connection and a basic step, so you are dancing together by the end of the first 45 minutes.'],
   ['Which dance should we learn first?', 'Most couples start with a foxtrot or rumba for slow songs and a cha-cha or salsa for faster ones. Enzo will suggest one based on the music you like.'],
-  ['Can we give lessons as a gift?', 'Yes. Gift certificates for private lessons or a dance social make an anniversary, holiday or Valentine\'s Day gift. Ask when you book.'],
+  ['Can we give lessons as a gift?', 'Yes. Gift certificates for private lessons make an anniversary, holiday or Valentine\'s Day gift. Ask when you book.'],
   ['How much do private lessons cost?', 'Private lessons are $95 for 45 minutes, for a couple or a single dancer.'],
 ];
 
 export const latinFaqs = [
-  ['Do I need a partner to learn salsa or bachata?', 'No. Private lessons work for a single dancer, and the monthly dance social is open to people who come on their own.'],
+  ['Do I need a partner to learn salsa or bachata?', 'No. Private lessons work just as well for a single dancer as for a couple.'],
   ["What's the difference between salsa and bachata?", 'Salsa is faster, with quick footwork and turns. Bachata is slower and closer, with a side-to-side basic step and a hip accent on the fourth count. Many beginners find bachata easier to start with.'],
-  ['How long does it take to learn salsa?', 'Most beginners can dance a basic step with a few turns after three to five private lessons. Social dancing comfortably takes a few months of regular practice.'],
+  ['How long does it take to learn salsa?', 'Most beginners can dance a basic step with a few turns after three to five private lessons. Dancing comfortably at weddings and parties takes a few months of regular practice.'],
   ['How much are Latin dance lessons?', 'Private salsa and bachata lessons are $95 for 45 minutes.'],
 ];

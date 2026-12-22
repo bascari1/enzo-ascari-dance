@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, istdLine } from '../data/site.js';
+import { site, istdLine, whereLine } from '../data/site.js';
 import { baseGraph } from '../data/schema.js';
 import { towns, celebrations } from '../data/content.js';
 
@@ -12,7 +12,6 @@ const nav = [
   ['Weddings', '/wedding-dance-lessons/'],
   ['Couples', '/couples-dance-lessons/'],
   ['Salsa & bachata', '/salsa-bachata-lessons/'],
-  ['Dance social', '/dance-social/'],
   ['Songs', '/first-dance-songs/'],
   ['About', '/about/'],
 ];
@@ -64,7 +63,7 @@ const contactBits = [site.phone, site.email].filter(Boolean);
     <div class="w cols">
       <div class="c">
         <b class="fm">{site.name}</b>
-        <span class="mute">Wedding, ballroom and Latin dance lessons with {site.person} in {site.city}, NJ. {site.yearsTeaching} years teaching. {istdLine()}.</span>
+        <span class="mute">Wedding, ballroom and Latin dance lessons with {site.person}, {whereLine()}. {site.yearsTeaching} years teaching. {istdLine()}.</span>
         {site.streetAddress && <span class="mute">{site.streetAddress}, {site.city}, {site.region} {site.postalCode}</span>}
         {contactBits.length > 0 && <span class="mute">{contactBits.join(' · ')}</span>}
       </div>
@@ -73,7 +72,6 @@ const contactBits = [site.phone, site.email].filter(Boolean);
         <a href="/wedding-dance-lessons/">Wedding first dance</a>
         <a href="/couples-dance-lessons/">Couples lessons</a>
         <a href="/salsa-bachata-lessons/">Salsa and bachata</a>
-        <a href="/dance-social/">Monthly dance social</a>
         <a href="/celebration-dances/">Celebration dances</a>
         <a href="/first-dance-songs/">First-dance song guide</a>
       </div>
