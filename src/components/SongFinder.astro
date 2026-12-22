@@ -1,6 +1,6 @@
 ---
 import { songs } from '../data/songs.js';
-const list = songs.map(({ slug, title, artist, style, alternatives, feel }) => ({ slug, title, artist, style, alternatives, feel }));
+const list = songs.map(({ slug, title, artist, style, alternatives, feel, verified }) => ({ slug, title, artist, style, alternatives, feel, verified }));
 const { heading = 'What dance is your song?' } = Astro.props;
 ---
 <section class="finder" id="song-finder">
@@ -50,7 +50,7 @@ const { heading = 'What dance is your song?' } = Astro.props;
     const hit = list.find((s) => q.includes(norm(s.title)) || norm(s.title + ' ' + s.artist).includes(q));
     if (hit) {
       tap.hidden = true;
-      out.innerHTML = `<div class="res"><div><span>Song</span><b>${esc(hit.title)}</b><i>${esc(hit.artist)}</i></div><div><span>Suggested dance</span><b>${esc(hit.style)}</b><i>Also works: ${esc(hit.alternatives.join(', '))}</i></div></div><a class="go" href="/first-dance-songs/${hit.slug}/">How to Dance to ${esc(hit.title)}</a>`;
+      out.innerHTML = `<div class="res"><div><span>Song</span><b>${esc(hit.title)}</b><i>${esc(hit.artist)}</i></div><div><span>Suggested dance</span><b>${esc(hit.style)}</b><i>Also works: ${esc(hit.alternatives.join(', '))}</i></div></div>${hit.verified ? '' : '<p class="note">Suggested from the song\'s rhythm. Enzo confirms the best style when you ask.</p>'}<a class="go" href="/first-dance-songs/${hit.slug}/">How to Dance to ${esc(hit.title)}</a>`;
     } else {
       out.innerHTML = '';
       tap.hidden = false;
@@ -84,6 +84,7 @@ const { heading = 'What dance is your song?' } = Astro.props;
 .out :global(i){font-style:normal;font-size:14px;color:var(--mute)}
 .out :global(.go),.go{display:inline-block;margin-top:12px;font-weight:600;color:var(--g)}
 .tap{display:flex;flex-direction:column;gap:12px}
+.tap[hidden]{display:none}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 legend{font-size:14px;font-weight:600;padding:0;margin-bottom:4px}
 fieldset label{font-weight:500;display:inline-flex;gap:6px;align-items:center;min-height:44px}

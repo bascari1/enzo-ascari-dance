@@ -41,6 +41,7 @@ const ask = `/contact/?interest=${encodeURIComponent('Ask about my song')}&song=
     ctaText="Ask Enzo About This Song"
     ctaHref={ask}
   >
+    {!song.verified && <p class="note">Suggested from the song's rhythm. Enzo confirms the best style for your routine when you ask.</p>}
     <dl class="facts sf">
       <dt>Best dance</dt><dd>{song.style}</dd>
       {song.alternatives.length > 0 && <><dt>Also works</dt><dd>{song.alternatives.join(', ')}</dd></>}
