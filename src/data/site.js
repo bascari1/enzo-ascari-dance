@@ -6,7 +6,7 @@ export const site = {
   name: 'Enzo Ascari Dance',
   person: 'Enzo Ascari',
   url: 'https://enzoascaridance.com',
-  tagline: 'Ballroom, Latin & wedding dance',
+  tagline: 'Ballroom, Latin & Wedding Dance',
   city: 'Hamilton',
   region: 'NJ',
   streetAddress: '', // TODO: studio street address (leave empty to hide it)

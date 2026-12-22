@@ -8,14 +8,14 @@ const { heading = 'What dance is your song?' } = Astro.props;
     <div class="stack">
       <h2>{heading}</h2>
       <p class="mute">Type your first-dance song. If it's in Enzo's song guide you'll see the dance that fits. If not, tap along to the beat for an estimate, then ask Enzo to confirm. That part is free and he usually replies within a day.</p>
-      <a href="/first-dance-songs/" class="go">Browse the first-dance song guide</a>
+      <a href="/first-dance-songs/" class="go">Browse the First-Dance Song Guide</a>
     </div>
     <div class="tool">
       <form id="sf" class="row" autocomplete="off">
         <div class="fld grow"><label for="sf-song">Song and artist</label>
           <input id="sf-song" type="text" list="sf-list" placeholder="Perfect – Ed Sheeran">
           <datalist id="sf-list">{list.map((s) => <option value={`${s.title} – ${s.artist}`} />)}</datalist></div>
-        <button class="btn" type="submit">Find my dance</button>
+        <button class="btn" type="submit">Find My Dance</button>
       </form>
       <div class="out" id="sf-out" aria-live="polite">
         <p class="mute">Try "Perfect", "At Last" or "La Bachata".</p>
@@ -23,7 +23,7 @@ const { heading = 'What dance is your song?' } = Astro.props;
       <div class="tap" id="sf-tap" hidden>
         <p><b>Not in the guide yet.</b> Tap the button on each beat for about 10 seconds while the song plays.</p>
         <div class="row">
-          <button type="button" class="btn o" id="sf-tapbtn">Tap the beat</button>
+          <button type="button" class="btn o" id="sf-tapbtn">Tap the Beat</button>
           <fieldset><legend>Does it count in…</legend>
             <label><input type="radio" name="sf-meter" value="3" checked> threes (1-2-3)</label>
             <label><input type="radio" name="sf-meter" value="4"> fours (1-2-3-4)</label>
@@ -31,7 +31,7 @@ const { heading = 'What dance is your song?' } = Astro.props;
         </div>
         <p id="sf-tapout" class="mute" aria-live="polite"></p>
       </div>
-      <a class="btn o ask" id="sf-ask" href="/contact/?interest=Ask%20about%20my%20song">Ask Enzo about my song</a>
+      <a class="btn o ask" id="sf-ask" href="/contact/?interest=Ask%20about%20my%20song">Ask Enzo About My Song</a>
     </div>
   </div>
 </section>
@@ -50,7 +50,7 @@ const { heading = 'What dance is your song?' } = Astro.props;
     const hit = list.find((s) => q.includes(norm(s.title)) || norm(s.title + ' ' + s.artist).includes(q));
     if (hit) {
       tap.hidden = true;
-      out.innerHTML = `<div class="res"><div><span>Song</span><b>${esc(hit.title)}</b><i>${esc(hit.artist)}</i></div><div><span>Suggested dance</span><b>${esc(hit.style)}</b><i>Also works: ${esc(hit.alternatives.join(', '))}</i></div></div><a class="go" href="/first-dance-songs/${hit.slug}/">How to dance to ${esc(hit.title)}</a>`;
+      out.innerHTML = `<div class="res"><div><span>Song</span><b>${esc(hit.title)}</b><i>${esc(hit.artist)}</i></div><div><span>Suggested dance</span><b>${esc(hit.style)}</b><i>Also works: ${esc(hit.alternatives.join(', '))}</i></div></div><a class="go" href="/first-dance-songs/${hit.slug}/">How to Dance to ${esc(hit.title)}</a>`;
     } else {
       out.innerHTML = '';
       tap.hidden = false;

@@ -10,12 +10,12 @@ const path = '/celebration-dances/';
 const desc = `Quinceañera vals, sweet 16, bar and bat mitzvah and parent dance choreography in central NJ with Enzo Ascari, ${site.yearsTeaching} years teaching.`;
 ---
 <Base title="Celebration Dance Choreography" description={desc} path={path} schema={[crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Celebration dances', href: path }])]}>
-  <PageHead crumbs={[{ name: 'Celebration dances' }]} title="Dances for life's big celebrations" lede={desc} />
+  <PageHead crumbs={[{ name: 'Celebration Dances' }]} title="Dances for life's big celebrations" lede={desc} />
   <section>
     <div class="w sec">
       <div class="grid2">
         {celebrations.map((c) => (
-          <a class="card" href={`/celebration-dances/${c.slug}/`}><h2 class="h3">{c.name}</h2><p class="mute">{c.short}</p><span class="go">Learn more</span></a>
+          <a class="card" href={`/celebration-dances/${c.slug}/`}><h2 class="h3">{c.name}</h2><p class="mute">{c.short}</p><span class="go">Learn More</span></a>
         ))}
       </div>
     </div>

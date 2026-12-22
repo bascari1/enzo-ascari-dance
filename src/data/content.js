@@ -24,7 +24,7 @@ export const towns = [
 export const celebrations = [
   {
     slug: 'quinceanera-vals',
-    name: 'Quinceañera vals',
+    name: 'Quinceañera Vals',
     short: 'The waltz for the quinceañera and her court, plus the surprise dance.',
     h1: 'Quinceañera vals and surprise dance choreography',
     intro: "The vals is a waltz, and Enzo has taught the waltz for more than 50 years. He choreographs the vals for the quinceañera and her court, and can build the surprise dance too, with salsa, bachata or pop sections.",
@@ -32,7 +32,7 @@ export const celebrations = [
   },
   {
     slug: 'sweet-16-dances',
-    name: 'Sweet 16 dances',
+    name: 'Sweet 16 Dances',
     short: 'Father-daughter dances and choreographed entrances.',
     h1: 'Sweet 16 dance choreography',
     intro: 'A sweet 16 often has a father-daughter dance, a choreographed entrance or a group number with friends. Enzo builds each one to the song and the dancers, whatever their experience.',
@@ -40,7 +40,7 @@ export const celebrations = [
   },
   {
     slug: 'bar-bat-mitzvah-dances',
-    name: 'Bar and bat mitzvah dances',
+    name: 'Bar and Bat Mitzvah Dances',
     short: 'Parent dances and family numbers for the celebration.',
     h1: 'Bar and bat mitzvah dance lessons',
     intro: 'Parent and child dances and family numbers are a highlight of many bar and bat mitzvahs. Enzo teaches a routine that fits the song and the family, so everyone enjoys the moment instead of worrying about the steps.',
@@ -48,7 +48,7 @@ export const celebrations = [
   },
   {
     slug: 'parent-dances',
-    name: 'Father-daughter and mother-son dances',
+    name: 'Father-Daughter and Mother-Son Dances',
     short: 'For weddings and celebrations, at any experience level.',
     h1: 'Father-daughter and mother-son dance lessons',
     intro: 'The parent dance is one of the most watched moments of a wedding. Enzo teaches a simple, graceful routine that suits both dancers, including a surprise mash-up if you want one.',

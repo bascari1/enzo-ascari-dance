@@ -26,7 +26,7 @@ const schema = [
 ];
 ---
 <Base title={`${c.h1} in Central NJ`} description={desc} path={path} schema={schema}>
-  <PageHead crumbs={[{ name: 'Celebration dances', href: '/celebration-dances/' }, { name: c.name }]} title={c.h1} lede={c.intro} ctaHref="/contact/?interest=Quincea%C3%B1era%20or%20celebration%20dance" />
+  <PageHead crumbs={[{ name: 'Celebration Dances', href: '/celebration-dances/' }, { name: c.name }]} title={c.h1} lede={c.intro} ctaHref="/contact/?interest=Quincea%C3%B1era%20or%20celebration%20dance" />
   <section>
     <div class="w sec split">
       <h2>What Enzo teaches</h2>
@@ -36,7 +36,7 @@ const schema = [
   <section class="alt">
     <div class="w sec tight split">
       <h2>Other celebration dances</h2>
-      <ul class="chips">{others.map((o) => <li><a href={`/celebration-dances/${o.slug}/`}>{o.name}</a></li>)}<li><a href="/wedding-dance-lessons/">Wedding first dances</a></li></ul>
+      <ul class="chips">{others.map((o) => <li><a href={`/celebration-dances/${o.slug}/`}>{o.name}</a></li>)}<li><a href="/wedding-dance-lessons/">Wedding First Dances</a></li></ul>
     </div>
   </section>
   <Faq faqs={faqs} heading="Questions families ask" alt={false} />

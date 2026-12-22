@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site.js';
-const { heading = 'Book a free consultation', sub = `Tell Enzo about your plans and your song. He replies ${site.replyTime}.`, interest = 'Wedding first dance' } = Astro.props;
-const options = ['Wedding first dance', 'Couples lessons', 'Salsa and bachata', 'Quinceañera or celebration dance', 'Parent dance', 'Remote lessons on Google Meet', 'Ask about my song', 'Gift certificate'];
+const { heading = 'Book a free consultation', sub = `Tell Enzo about your plans and your song. He replies ${site.replyTime}.`, interest = 'Wedding First Dance' } = Astro.props;
+const options = ['Wedding First Dance', 'Couples Lessons', 'Salsa and Bachata', 'Quinceañera or Celebration Dance', 'Parent Dance', 'Remote Lessons on Google Meet', 'Ask About My Song', 'Gift Certificate'];
 const contactBits = [site.phone, site.email].filter(Boolean);
 ---
 <section class="stage" id="book">
@@ -22,14 +22,14 @@ const contactBits = [site.phone, site.email].filter(Boolean);
       <div class="fld"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
       <div class="fld"><label for="ph">Phone (optional)</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
       <div class="fld"><label for="ki">I'm interested in</label>
-        <select id="ki" name="interest">{options.map((o) => <option selected={o === interest}>{o}</option>)}</select></div>
+        <select id="ki" name="interest">{options.map((o) => <option selected={o.toLowerCase() === String(interest).toLowerCase()}>{o}</option>)}</select></div>
       <div class="fld"><label for="dt">Wedding or event date</label><input id="dt" name="event_date" type="date"></div>
       <div class="fld"><label for="vn">Venue or town</label><input id="vn" name="venue" type="text"></div>
       <div class="fld"><label for="sg">Your song, if you have one</label><input id="sg" name="song" type="text"></div>
       <div class="fld"><label for="pv">Booked photo and video yet?</label>
         <select id="pv" name="photo_video"><option>Not yet</option><option>Yes</option><option>Not needed</option></select></div>
       <div class="fld full"><label for="ms">Anything else Enzo should know?</label><textarea id="ms" name="message"></textarea></div>
-      <button class="btn full" type="submit">Request my consultation</button>
+      <button class="btn full" type="submit">Request My Consultation</button>
     </form>
   </div>
 </section>
@@ -48,6 +48,6 @@ const contactBits = [site.phone, site.email].filter(Boolean);
   if (song) (document.getElementById('sg') as HTMLInputElement).value = song;
   if (interest) {
     const s = document.getElementById('ki') as HTMLSelectElement;
-    [...s.options].forEach((o) => { if (o.text === interest) s.value = o.text; });
+    [...s.options].forEach((o) => { if (o.text.toLowerCase() === interest.toLowerCase()) s.value = o.text; });
   }
 </script>

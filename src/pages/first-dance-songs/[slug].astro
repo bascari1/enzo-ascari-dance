@@ -35,10 +35,10 @@ const ask = `/contact/?interest=${encodeURIComponent('Ask about my song')}&song=
 ---
 <Base title={`How to Dance to ${song.title} by ${song.artist}`} description={desc} path={path} schema={schema} noindex={!song.verified}>
   <PageHead
-    crumbs={[{ name: 'First-dance songs', href: '/first-dance-songs/' }, { name: song.title }]}
+    crumbs={[{ name: 'First-Dance Songs', href: '/first-dance-songs/' }, { name: song.title }]}
     title={`How to dance to "${song.title}" at your wedding`}
     lede={`"${song.title}" by ${song.artist} is best danced as a ${song.style.toLowerCase()}. ${feelText[song.feel]}`}
-    ctaText="Ask Enzo about this song"
+    ctaText="Ask Enzo About This Song"
     ctaHref={ask}
   >
     <dl class="facts sf">
@@ -56,7 +56,7 @@ const ask = `/contact/?interest=${encodeURIComponent('Ask about my song')}&song=
     <section>
       <div class="w sec tight split">
         <h2>Similar songs</h2>
-        <ul class="chips">{others.map((s) => <li><a href={`/first-dance-songs/${s.slug}/`}>{s.title}</a></li>)}<li><a href="/first-dance-songs/">All songs</a></li></ul>
+        <ul class="chips">{others.map((s) => <li><a href={`/first-dance-songs/${s.slug}/`}>{s.title}</a></li>)}<li><a href="/first-dance-songs/">All Songs</a></li></ul>
       </div>
     </section>
   )}
