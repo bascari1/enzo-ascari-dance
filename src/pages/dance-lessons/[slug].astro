@@ -13,16 +13,15 @@ export function getStaticPaths() {
   return towns.map((town) => ({ params: { slug: town.slug }, props: { town } }));
 }
 const { town } = Astro.props;
-const here = town.driveMin === 0;
 const path = `/dance-lessons/${town.slug}/`;
 const where = `${town.name}, NJ`;
-const desc = `Wedding first dance, ballroom and Latin dance lessons for ${where} couples with Enzo Ascari, ${site.yearsTeaching} years teaching. ${here ? `Lessons right here in ${town.name}` : `About ${town.driveMin} minutes from lessons in ${town.near}`}, or on Google Meet. From $${prices.essentials.price}.`;
+const desc = `Wedding first dance, ballroom and Latin dance lessons in ${where} with Enzo Ascari, ${site.yearsTeaching} years teaching. He comes to your home, your venue or a studio nearby, or teaches on Google Meet. From $${prices.essentials.price}.`;
 const faqs = [
-  [`Where are lessons for ${town.name} couples held?`, here ? `In person in ${town.name}, NJ, or remotely on Google Meet.` : `In person in ${town.near}, NJ, about ${town.driveMin} minutes from ${town.name}, or remotely on Google Meet. Enzo also teaches in ${site.locations.find((l) => l !== town.near)}.`],
+  [`Where are lessons for ${town.name} couples held?`, `Wherever suits you. Enzo comes to your home in ${town.name}, your wedding venue, or a studio he rents nearby. Remote lessons on Google Meet are available too.`],
   [`How much are wedding dance lessons near ${town.name}?`, `First-dance packages start at $${prices.essentials.price} for ${prices.essentials.lessons} private lessons with custom choreography. Single private lessons are $${prices.private}.`],
   ['Do you teach complete beginners?', "Yes. Most of Enzo's wedding couples start with no experience."],
 ];
-const nearby = towns.filter((t) => t.slug !== town.slug && (t.county === town.county || Math.abs(t.driveMin - town.driveMin) <= 10)).slice(0, 5);
+const nearby = [...towns.filter((t) => t.slug !== town.slug && t.county === town.county), ...towns.filter((t) => t.county !== town.county && t.hub)].slice(0, 6);
 const schema = [
   serviceSchema({ name: `Dance lessons for ${where}`, description: desc, path, area: { '@type': 'City', name: where } }),
   faqSchema(faqs),
@@ -33,12 +32,12 @@ const schema = [
   <PageHead
     crumbs={[{ name: 'Where Enzo teaches', href: '/dance-lessons/' }, { name: town.name }]}
     title={`Wedding and ballroom dance lessons near ${where}`}
-    lede={`Enzo Ascari teaches wedding first dances, ballroom and Latin dance to couples from ${town.name} and across ${town.county} County. ${town.local}`}
+    lede={`Enzo Ascari teaches wedding first dances, ballroom and Latin dance to couples in ${town.name} and across ${town.county} County. He comes to you: lessons happen at your home, your wedding venue or a studio nearby. ${town.local}`.trim()}
     ctaText="Plan your first dance"
     ctaHref="/contact/?interest=Wedding%20first%20dance"
   >
     <dl class="facts tf">
-      <dt>Nearest lessons</dt><dd>{town.near}, NJ{!here && ` · about ${town.driveMin} minutes from ${town.name}`}</dd>
+      <dt>Where</dt><dd>Your home, your venue or a studio near {town.name}</dd>
       <dt>Lessons</dt><dd>Private {prices.lessonMinutes}-minute lessons, in person or on Google Meet</dd>
       <dt>Wedding packages</dt><dd>From ${prices.essentials.price} with custom choreography</dd>
     </dl>

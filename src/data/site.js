@@ -17,7 +17,7 @@ export const site = {
   yearsTeaching: '50+',
   istdYears: 40,
   replyTime: 'within a day',
-  // In-person lesson locations, the southern edge of in-person lessons, and the remote option.
+  // Enzo travels to couples (home, venue or a studio he rents nearby). These are his regular lesson spots.
   locations: ['Hamilton', 'Allenhurst'],
   southernLimit: 'Cherry Hill',
   remote: 'Google Meet',
@@ -53,5 +53,5 @@ export function istdLine() {
 
 // One sentence used wherever the site says where lessons happen.
 export function whereLine() {
-  return `in person in ${site.locations.join(' and ')}, across central New Jersey as far south as ${site.southernLimit}, or remotely on ${site.remote}`;
+  return `at your home, your venue or a studio near you, anywhere in central New Jersey as far south as ${site.southernLimit}, or remotely on ${site.remote}`;
 }

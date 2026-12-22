@@ -1,24 +1,24 @@
 // Towns, celebration dances, videos and FAQs. Edit text here; pages update on the next deploy.
 
-// near is the closer lesson location (Hamilton or Allenhurst); driveMin is the approximate drive to it.
-// Add real local detail (venues he has taught couples for, local students) to `local` over time:
-// that is what makes these pages rank.
+// Enzo travels to couples in every town listed: their home, their venue or a studio he rents nearby.
+// hub marks his regular lesson spots. Add real local detail (venues he has taught couples for,
+// local students) to `local` over time: that is what makes these pages rank.
 export const towns = [
-  { slug: 'hamilton-nj', name: 'Hamilton', county: 'Mercer', near: 'Hamilton', driveMin: 0, local: 'Hamilton is one of the two places Enzo teaches in person.' },
-  { slug: 'trenton-nj', name: 'Trenton', county: 'Mercer', near: 'Hamilton', driveMin: 10, local: 'Trenton couples are about ten minutes from lessons in Hamilton.' },
-  { slug: 'robbinsville-nj', name: 'Robbinsville', county: 'Mercer', near: 'Hamilton', driveMin: 10, local: 'Robbinsville is a short drive from lessons in Hamilton.' },
-  { slug: 'lawrenceville-nj', name: 'Lawrenceville', county: 'Mercer', near: 'Hamilton', driveMin: 15, local: 'Couples in Lawrence Township are about fifteen minutes from lessons in Hamilton.' },
-  { slug: 'west-windsor-nj', name: 'West Windsor', county: 'Mercer', near: 'Hamilton', driveMin: 20, local: 'West Windsor and Princeton Junction couples are around twenty minutes from Hamilton.' },
-  { slug: 'princeton-nj', name: 'Princeton', county: 'Mercer', near: 'Hamilton', driveMin: 25, local: 'Princeton couples are about twenty-five minutes from lessons in Hamilton.' },
-  { slug: 'allenhurst-nj', name: 'Allenhurst', county: 'Monmouth', near: 'Allenhurst', driveMin: 0, local: 'Allenhurst is one of the two places Enzo teaches in person, right at the Jersey Shore.' },
-  { slug: 'asbury-park-nj', name: 'Asbury Park', county: 'Monmouth', near: 'Allenhurst', driveMin: 5, local: 'Asbury Park couples are about five minutes from lessons in Allenhurst.' },
-  { slug: 'long-branch-nj', name: 'Long Branch', county: 'Monmouth', near: 'Allenhurst', driveMin: 10, local: 'Long Branch is about ten minutes from lessons in Allenhurst.' },
-  { slug: 'red-bank-nj', name: 'Red Bank', county: 'Monmouth', near: 'Allenhurst', driveMin: 20, local: 'Red Bank couples are about twenty minutes from lessons in Allenhurst.' },
-  { slug: 'freehold-nj', name: 'Freehold', county: 'Monmouth', near: 'Allenhurst', driveMin: 25, local: 'Freehold sits between both lesson locations, about twenty-five minutes from Allenhurst.' },
-  { slug: 'brick-nj', name: 'Brick', county: 'Ocean', near: 'Allenhurst', driveMin: 25, local: 'Brick couples are about twenty-five minutes from lessons in Allenhurst.' },
-  { slug: 'toms-river-nj', name: 'Toms River', county: 'Ocean', near: 'Allenhurst', driveMin: 35, local: 'Toms River is about thirty-five minutes from lessons in Allenhurst.' },
-  { slug: 'moorestown-nj', name: 'Moorestown', county: 'Burlington', near: 'Hamilton', driveMin: 35, local: 'Moorestown is within Enzo\'s in-person area, about thirty-five minutes from Hamilton.' },
-  { slug: 'cherry-hill-nj', name: 'Cherry Hill', county: 'Camden', near: 'Hamilton', driveMin: 40, local: 'Cherry Hill is the southern edge of where Enzo teaches in person. Couples farther south can take remote lessons on Google Meet.' },
+  { slug: 'hamilton-nj', name: 'Hamilton', county: 'Mercer', hub: true, local: "Hamilton is one of Enzo's regular lesson spots." },
+  { slug: 'trenton-nj', name: 'Trenton', county: 'Mercer', hub: false, local: '' },
+  { slug: 'robbinsville-nj', name: 'Robbinsville', county: 'Mercer', hub: false, local: '' },
+  { slug: 'lawrenceville-nj', name: 'Lawrenceville', county: 'Mercer', hub: false, local: '' },
+  { slug: 'west-windsor-nj', name: 'West Windsor', county: 'Mercer', hub: false, local: '' },
+  { slug: 'princeton-nj', name: 'Princeton', county: 'Mercer', hub: false, local: '' },
+  { slug: 'allenhurst-nj', name: 'Allenhurst', county: 'Monmouth', hub: true, local: "Allenhurst is one of Enzo's regular lesson spots." },
+  { slug: 'asbury-park-nj', name: 'Asbury Park', county: 'Monmouth', hub: false, local: '' },
+  { slug: 'long-branch-nj', name: 'Long Branch', county: 'Monmouth', hub: false, local: '' },
+  { slug: 'red-bank-nj', name: 'Red Bank', county: 'Monmouth', hub: false, local: '' },
+  { slug: 'freehold-nj', name: 'Freehold', county: 'Monmouth', hub: false, local: '' },
+  { slug: 'brick-nj', name: 'Brick', county: 'Ocean', hub: false, local: '' },
+  { slug: 'toms-river-nj', name: 'Toms River', county: 'Ocean', hub: false, local: '' },
+  { slug: 'moorestown-nj', name: 'Moorestown', county: 'Burlington', hub: false, local: '' },
+  { slug: 'cherry-hill-nj', name: 'Cherry Hill', county: 'Camden', hub: false, local: 'Cherry Hill is the southern edge of where Enzo teaches in person. Couples farther south can take remote lessons on Google Meet.' },
 ];
 
 export const celebrations = [
@@ -70,7 +70,7 @@ export const weddingFaqs = [
   ['What dance style fits our song?', "It depends on the song's rhythm. Songs that count in threes suit a waltz, slow ballads in fours suit a rumba or a sway, and swing songs suit a foxtrot. Try the song finder, or send Enzo your song."],
   ['Should we shorten our song?', 'Usually, yes. Most couples dance to about two to two and a half minutes. Signature packages include a trimmed song edit and cue notes for your DJ or band.'],
   ['Can we practice in a wedding dress?', 'Yes, and you should for at least one lesson. Bring the shoes you will wear and the dress or a long skirt, so turns and dips are planned around the gown.'],
-  ['Where are lessons held?', 'In person in Hamilton or Allenhurst, anywhere in central New Jersey as far south as Cherry Hill. Couples farther away can take remote lessons on Google Meet.'],
+  ['Where are lessons held?', 'Wherever suits you. Enzo comes to your home, your wedding venue or a studio near you, anywhere in central New Jersey as far south as Cherry Hill. Couples farther away can take remote lessons on Google Meet.'],
 ];
 
 export const couplesFaqs = [
