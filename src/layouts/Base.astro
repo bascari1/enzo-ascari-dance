@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import { site, istdLine } from '../data/site.js';
+import { baseGraph } from '../data/schema.js';
+import { towns, celebrations } from '../data/content.js';
+
+const { title, description, path = '/', schema = [], noindex = false, ogImage = '/og.jpg' } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
+const graph = { '@context': 'https://schema.org', '@graph': [...baseGraph(), ...schema] };
+const nav = [
+  ['Weddings', '/wedding-dance-lessons/'],
+  ['Couples', '/couples-dance-lessons/'],
+  ['Salsa & bachata', '/salsa-bachata-lessons/'],
+  ['Dance social', '/dance-social/'],
+  ['Songs', '/first-dance-songs/'],
+  ['About', '/about/'],
+];
+const contactBits = [site.phone, site.email].filter(Boolean);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex, follow">}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL(ogImage, site.url).href}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <slot name="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="w bar">
+      <a class="mark" href="/"><b>Enzo Ascari</b><span>{site.tagline}</span></a>
+      <nav class="desk" aria-label="Main">
+        {nav.map(([t, h]) => <a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a>)}
+        <a class="btn" href="/contact/">Book a consultation</a>
+      </nav>
+      <details class="menu">
+        <summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+        <nav aria-label="Mobile">
+          {nav.map(([t, h]) => <a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a>)}
+          <a class="btn" href="/contact/">Book a consultation</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="w cols">
+      <div class="c">
+        <b class="fm">{site.name}</b>
+        <span class="mute">Wedding, ballroom and Latin dance lessons with {site.person} in {site.city}, NJ. {site.yearsTeaching} years teaching. {istdLine()}.</span>
+        {site.streetAddress && <span class="mute">{site.streetAddress}, {site.city}, {site.region} {site.postalCode}</span>}
+        {contactBits.length > 0 && <span class="mute">{contactBits.join(' · ')}</span>}
+      </div>
+      <div class="c">
+        <b>Lessons</b>
+        <a href="/wedding-dance-lessons/">Wedding first dance</a>
+        <a href="/couples-dance-lessons/">Couples lessons</a>
+        <a href="/salsa-bachata-lessons/">Salsa and bachata</a>
+        <a href="/dance-social/">Monthly dance social</a>
+        <a href="/celebration-dances/">Celebration dances</a>
+        <a href="/first-dance-songs/">First-dance song guide</a>
+      </div>
+      <div class="c">
+        <b>Where Enzo teaches</b>
+        <span class="tl">{towns.map((t, i) => <><a href={`/dance-lessons/${t.slug}/`}>{t.name}</a>{i < towns.length - 1 && ' · '}</>)}</span>
+      </div>
+      <div class="c">
+        <b>Wedding photo and film</b>
+        <a href={site.partner.url}>{site.partner.name}</a>
+        <span class="mute">{site.partner.note}</span>
+      </div>
+    </div>
+    <div class="w legal mute">© {new Date().getFullYear()} {site.name}</div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px 12px;z-index:50}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:16px}
+.mark{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.mark b{font-family:var(--d);font-size:27px;font-weight:600}
+.mark span{font-size:13px;color:var(--mute);margin-top:4px}
+.top{position:relative}
+.top nav a:not(.btn){text-decoration:none}
+.top nav a:not(.btn):hover,.top nav a[aria-current]{color:var(--g)}
+.desk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:15px;font-weight:500}
+.menu{display:none}
+.menu summary{list-style:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;left:0;right:0;top:76px;background:var(--bg);border-block:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;padding:12px max(18px,env(safe-area-inset-left,0px)) 20px;z-index:30;font-size:18px;font-weight:500}
+.menu nav a:not(.btn){padding:10px 0}
+@media(max-width:1040px){.desk{display:none}.menu{display:block}}
+.foot{border-top:1px solid var(--line);font-size:15px}
+.foot .cols{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:28px 40px;padding-block:52px 28px}
+.foot .c{display:flex;flex-direction:column;gap:6px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--g)}
+.foot .fm{font-family:var(--d);font-size:22px;font-weight:600}
+.foot .tl{line-height:1.9}
+.foot .legal{padding-block:0 32px;font-size:13px}
+@media(max-width:860px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
+</style>

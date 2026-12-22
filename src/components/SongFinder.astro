@@ -1,0 +1,93 @@
+---
+import { songs } from '../data/songs.js';
+const list = songs.map(({ slug, title, artist, style, alternatives, feel }) => ({ slug, title, artist, style, alternatives, feel }));
+const { heading = 'What dance is your song?' } = Astro.props;
+---
+<section class="finder" id="song-finder">
+  <div class="w sec split">
+    <div class="stack">
+      <h2>{heading}</h2>
+      <p class="mute">Type your first-dance song. If it's in Enzo's song guide you'll see the dance that fits. If not, tap along to the beat for an estimate, then ask Enzo to confirm. That part is free and he usually replies within a day.</p>
+      <a href="/first-dance-songs/" class="go">Browse the first-dance song guide</a>
+    </div>
+    <div class="tool">
+      <form id="sf" class="row" autocomplete="off">
+        <div class="fld grow"><label for="sf-song">Song and artist</label>
+          <input id="sf-song" type="text" list="sf-list" placeholder="Perfect – Ed Sheeran">
+          <datalist id="sf-list">{list.map((s) => <option value={`${s.title} – ${s.artist}`} />)}</datalist></div>
+        <button class="btn" type="submit">Find my dance</button>
+      </form>
+      <div class="out" id="sf-out" aria-live="polite">
+        <p class="mute">Try "Perfect", "At Last" or "La Bachata".</p>
+      </div>
+      <div class="tap" id="sf-tap" hidden>
+        <p><b>Not in the guide yet.</b> Tap the button on each beat for about 10 seconds while the song plays.</p>
+        <div class="row">
+          <button type="button" class="btn o" id="sf-tapbtn">Tap the beat</button>
+          <fieldset><legend>Does it count in…</legend>
+            <label><input type="radio" name="sf-meter" value="3" checked> threes (1-2-3)</label>
+            <label><input type="radio" name="sf-meter" value="4"> fours (1-2-3-4)</label>
+          </fieldset>
+        </div>
+        <p id="sf-tapout" class="mute" aria-live="polite"></p>
+      </div>
+      <a class="btn o ask" id="sf-ask" href="/contact/?interest=Ask%20about%20my%20song">Ask Enzo about my song</a>
+    </div>
+  </div>
+</section>
+<script is:inline define:vars={{ list }}>
+{
+  const $ = (id) => document.getElementById(id);
+  const norm = (s) => s.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const out = $('sf-out'), tap = $('sf-tap'), ask = $('sf-ask');
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('sf').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = $('sf-song').value.trim();
+    if (!raw) { out.innerHTML = '<p class="mute">Type a song first.</p>'; return; }
+    ask.href = '/contact/?interest=' + encodeURIComponent('Ask about my song') + '&song=' + encodeURIComponent(raw);
+    const q = norm(raw);
+    const hit = list.find((s) => q.includes(norm(s.title)) || norm(s.title + ' ' + s.artist).includes(q));
+    if (hit) {
+      tap.hidden = true;
+      out.innerHTML = `<div class="res"><div><span>Song</span><b>${esc(hit.title)}</b><i>${esc(hit.artist)}</i></div><div><span>Suggested dance</span><b>${esc(hit.style)}</b><i>Also works: ${esc(hit.alternatives.join(', '))}</i></div></div><a class="go" href="/first-dance-songs/${hit.slug}/">How to dance to ${esc(hit.title)}</a>`;
+    } else {
+      out.innerHTML = '';
+      tap.hidden = false;
+    }
+  });
+  let taps = [];
+  $('sf-tapbtn').addEventListener('click', () => {
+    const t = performance.now();
+    if (taps.length && t - taps[taps.length - 1] > 2500) taps = [];
+    taps.push(t);
+    if (taps.length < 5) { $('sf-tapout').textContent = `Keep tapping… (${taps.length})`; return; }
+    const gaps = taps.slice(1).map((v, i) => v - taps[i]);
+    const bpm = Math.round(60000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length));
+    const meter = document.querySelector('input[name="sf-meter"]:checked').value;
+    let style;
+    if (meter === '3') style = bpm > 150 ? 'Viennese waltz' : 'Slow waltz';
+    else if (bpm < 85) style = 'Rumba or a simple sway';
+    else if (bpm < 135) style = 'Foxtrot';
+    else style = 'Swing or quickstep';
+    $('sf-tapout').textContent = `About ${bpm} beats per minute. Estimate: ${style}. Ask Enzo to confirm it for your song.`;
+  });
+}
+</script>
+<style>
+.tool{border:1px solid var(--line);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.grow{flex:1 1 240px}
+.out :global(.res){background:var(--alt);padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.out :global(span){display:block;font-size:13px;color:var(--mute)}
+.out :global(b){display:block;font-family:var(--d);font-size:26px;font-weight:500;line-height:1.15}
+.out :global(i){font-style:normal;font-size:14px;color:var(--mute)}
+.out :global(.go),.go{display:inline-block;margin-top:12px;font-weight:600;color:var(--g)}
+.tap{display:flex;flex-direction:column;gap:12px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+legend{font-size:14px;font-weight:600;padding:0;margin-bottom:4px}
+fieldset label{font-weight:500;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+fieldset input{width:auto;min-height:0}
+.ask{align-self:flex-start}
+@media(max-width:480px){.out :global(.res){grid-template-columns:minmax(0,1fr)}}
+</style>

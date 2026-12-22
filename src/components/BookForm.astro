@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site.js';
+const { heading = 'Book a free consultation', sub = `Tell Enzo about your plans and your song. He replies ${site.replyTime}.`, interest = 'Wedding first dance' } = Astro.props;
+const options = ['Wedding first dance', 'Couples lessons', 'Salsa and bachata', 'Quinceañera or celebration dance', 'Parent dance', 'Dance social', 'Ask about my song', 'Gift certificate'];
+const contactBits = [site.phone, site.email].filter(Boolean);
+---
+<section class="stage" id="book">
+  <div class="w sec split">
+    <div class="stack">
+      <h2>{heading}</h2>
+      <p class="mute">{sub}</p>
+      <div class="contact">
+        <b>{site.name}</b>
+        <span class="mute">{site.streetAddress ? `${site.streetAddress}, ` : ''}{site.city}, {site.region}</span>
+        {contactBits.length > 0 && <span class="mute">{contactBits.join(' · ')}</span>}
+      </div>
+    </div>
+    <form name="booking" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company" class="bf">
+      <input type="hidden" name="form-name" value="booking">
+      <p hidden><label>Leave this empty <input name="company"></label></p>
+      <div class="fld"><label for="nm">Your names</label><input id="nm" name="name" type="text" autocomplete="name" required></div>
+      <div class="fld"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      <div class="fld"><label for="ph">Phone (optional)</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="fld"><label for="ki">I'm interested in</label>
+        <select id="ki" name="interest">{options.map((o) => <option selected={o === interest}>{o}</option>)}</select></div>
+      <div class="fld"><label for="dt">Wedding or event date</label><input id="dt" name="event_date" type="date"></div>
+      <div class="fld"><label for="vn">Venue or town</label><input id="vn" name="venue" type="text"></div>
+      <div class="fld"><label for="sg">Your song, if you have one</label><input id="sg" name="song" type="text"></div>
+      <div class="fld"><label for="pv">Booked photo and video yet?</label>
+        <select id="pv" name="photo_video"><option>Not yet</option><option>Yes</option><option>Not needed</option></select></div>
+      <div class="fld full"><label for="ms">Anything else Enzo should know?</label><textarea id="ms" name="message"></textarea></div>
+      <button class="btn full" type="submit">Request my consultation</button>
+    </form>
+  </div>
+</section>
+<style>
+.contact{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:16px}
+.bf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bf .full{grid-column:1/-1}
+.stage input,.stage select,.stage textarea{background:#161817;color:#F2F2EF;border-color:#3A3E3C}
+@media(max-width:860px){.bf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+  // Prefill from links like /contact/?song=Perfect&interest=Ask%20about%20my%20song
+  const q = new URLSearchParams(location.search);
+  const song = q.get('song');
+  const interest = q.get('interest');
+  if (song) (document.getElementById('sg') as HTMLInputElement).value = song;
+  if (interest) {
+    const s = document.getElementById('ki') as HTMLSelectElement;
+    [...s.options].forEach((o) => { if (o.text === interest) s.value = o.text; });
+  }
+</script>

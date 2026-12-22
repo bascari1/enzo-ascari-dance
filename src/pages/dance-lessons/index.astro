@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import BookForm from '../../components/BookForm.astro';
+import { towns } from '../../data/content.js';
+import { site } from '../../data/site.js';
+import { crumbsSchema } from '../../data/schema.js';
+
+const path = '/dance-lessons/';
+const desc = `Enzo Ascari teaches wedding, ballroom and Latin dance lessons in ${site.city}, NJ for couples across ${site.counties.join(', ')} counties, with Zoom lessons for anyone farther away.`;
+const byCounty = [...new Set(towns.map((t) => t.county))].map((c) => [c, towns.filter((t) => t.county === c)]);
+---
+<Base title="Where Enzo Teaches" description={desc} path={path} schema={[crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Where Enzo teaches', href: path }])]}>
+  <PageHead crumbs={[{ name: 'Where Enzo teaches' }]} title="Dance lessons across central and South Jersey" lede={desc} />
+  <section>
+    <div class="w sec">
+      <div class="counties">
+        {byCounty.map(([c, list]) => (
+          <div class="stack"><h2 class="h3">{c} County</h2>
+            <ul class="tl">{list.map((t) => <li><a href={`/dance-lessons/${t.slug}/`}>{t.name}</a><span>{t.slug === 'hamilton-nj' ? 'Studio' : `About ${t.driveMin} min`}</span></li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <BookForm />
+</Base>
+<style>
+.counties{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+.h3{font-size:28px}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl a{font-weight:600;text-decoration:none}.tl a:hover{color:var(--g)}
+.tl span{color:var(--mute);font-size:15px}
+</style>

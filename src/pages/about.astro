@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Films from '../components/Films.astro';
+import BookForm from '../components/BookForm.astro';
+import { site } from '../data/site.js';
+import { films } from '../data/content.js';
+import { crumbsSchema, videoSchema, ids } from '../data/schema.js';
+
+const path = '/about/';
+const desc = `Enzo Ascari has taught ballroom and Latin dance in New Jersey for ${site.yearsTeaching} years. Imperial Society member at its highest rank for ${site.istdYears} years, national competitor and former theatrical performer.`;
+const schema = [
+  { '@type': 'ProfilePage', url: `${site.url}${path}`, mainEntity: { '@id': ids.enzo } },
+  ...films.map(videoSchema),
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'About Enzo', href: path }]),
+];
+const rank = site.istdTitle ? `${site.istdTitle} rank` : 'highest rank';
+---
+<Base title="About Enzo Ascari, Ballroom & Latin Dance Instructor" description={desc} path={path} schema={schema}>
+  <PageHead crumbs={[{ name: 'About Enzo' }]} title="About Enzo Ascari" lede={desc} cta={false} />
+  <section>
+    <div class="w sec bio">
+      <figure><img src="/enzo.jpg" alt="Enzo Ascari in a black tuxedo and green bow tie" width="1100" height="1650" loading="lazy"></figure>
+      <div class="prose">
+        <h2>Five decades of dance</h2>
+        <p>In the 1970s and '80s, Enzo performed theatrical dance routines with his partner and opened for comedians and other performers. He competed across the country, including at the New England State Championships.</p>
+        <p>He has taught ballroom and Latin dance in New Jersey for more than 50 years, and has been a member of the Imperial Society of Teachers of Dancing at its {rank} for {site.istdYears} years.</p>
+        <p>Today he teaches wedding couples, longtime partners and Latin students in {site.city}, NJ, and still performs with his students at his showcases.</p>
+        <dl class="facts">
+          <dt>Imperial Society</dt><dd>{site.istdTitle || 'Highest rank'}, {site.istdYears} years</dd>
+          <dt>Competition</dt><dd>National competitor, including the New England State Championships</dd>
+          <dt>Stage</dt><dd>Theatrical performer; opened for comedians and other performers</dd>
+          <dt>Teaching</dt><dd>{site.yearsTeaching} years of ballroom and Latin dance in New Jersey</dd>
+          <dt>Styles</dt><dd>Waltz, foxtrot, rumba, cha-cha, salsa, bachata, wedding choreography</dd>
+        </dl>
+        <div class="cta"><a class="btn" href="/contact/">Book a lesson with Enzo</a></div>
+      </div>
+    </div>
+  </section>
+  <Films />
+  <BookForm />
+</Base>
+<style>
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 72px;align-items:start}
+.bio figure{margin:0}
+.bio img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+@media(max-width:860px){.bio{grid-template-columns:minmax(0,1fr)}.bio img{aspect-ratio:4/4}}
+</style>

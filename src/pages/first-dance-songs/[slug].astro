@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Packages from '../../components/Packages.astro';
+import Faq from '../../components/Faq.astro';
+import BookForm from '../../components/BookForm.astro';
+import { songs, feelText } from '../../data/songs.js';
+import { site, prices } from '../../data/site.js';
+import { crumbsSchema, faqSchema, ids } from '../../data/schema.js';
+
+export function getStaticPaths() {
+  return songs.map((song) => ({ params: { slug: song.slug }, props: { song } }));
+}
+const { song } = Astro.props;
+const path = `/first-dance-songs/${song.slug}/`;
+const desc = `How to dance to "${song.title}" by ${song.artist} at your wedding: the best dance style (${song.style.toLowerCase()}), alternatives, and how many lessons you need. From ballroom instructor Enzo Ascari.`;
+const faqs = [
+  [`What dance do you do to "${song.title}"?`, `"${song.title}" by ${song.artist} suits a ${song.style.toLowerCase()}. ${song.alternatives.length ? `It also works as a ${song.alternatives.join(' or ').toLowerCase()}.` : ''}`],
+  [`Is "${song.title}" a good first-dance song for beginners?`, song.level === 'Beginner friendly' ? `Yes. Couples with no experience can learn a polished routine to "${song.title}" in about ${prices.essentials.lessons} lessons.` : `Yes, with a little more practice. Most couples learn a routine to "${song.title}" in ${prices.essentials.lessons} to ${prices.signature.lessons} lessons.`],
+  [`How long should our first dance to "${song.title}" be?`, 'Most couples dance to a trimmed version of about two to two and a half minutes. Your DJ can fade out at the end of a musical phrase.'],
+];
+const others = songs.filter((s) => s.feel === song.feel && s.slug !== song.slug).slice(0, 4);
+const schema = [
+  {
+    '@type': 'WebPage',
+    name: `How to dance to ${song.title} by ${song.artist}`,
+    url: `${site.url}${path}`,
+    about: { '@type': 'MusicRecording', name: song.title, byArtist: { '@type': 'MusicGroup', name: song.artist } },
+    author: { '@id': ids.enzo },
+  },
+  faqSchema(faqs),
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'First-dance songs', href: '/first-dance-songs/' }, { name: song.title, href: path }]),
+];
+const ask = `/contact/?interest=${encodeURIComponent('Ask about my song')}&song=${encodeURIComponent(`${song.title} – ${song.artist}`)}`;
+---
+<Base title={`How to Dance to ${song.title} by ${song.artist}`} description={desc} path={path} schema={schema} noindex={!song.verified}>
+  <PageHead
+    crumbs={[{ name: 'First-dance songs', href: '/first-dance-songs/' }, { name: song.title }]}
+    title={`How to dance to "${song.title}" at your wedding`}
+    lede={`"${song.title}" by ${song.artist} is best danced as a ${song.style.toLowerCase()}. ${feelText[song.feel]}`}
+    ctaText="Ask Enzo about this song"
+    ctaHref={ask}
+  >
+    <dl class="facts sf">
+      <dt>Best dance</dt><dd>{song.style}</dd>
+      {song.alternatives.length > 0 && <><dt>Also works</dt><dd>{song.alternatives.join(', ')}</dd></>}
+      <dt>Level</dt><dd>{song.level}</dd>
+      <dt>Lessons</dt><dd>Most couples need {prices.essentials.lessons}–{prices.signature.lessons}</dd>
+    </dl>
+  </PageHead>
+  {song.enzoNote && (
+    <section><div class="w sec tight split"><h2>Enzo's notes</h2><div class="prose"><p>{song.enzoNote}</p></div></div></section>
+  )}
+  <Packages heading={`Learn your "${song.title}" routine`} showMore={false} />
+  {others.length > 0 && (
+    <section>
+      <div class="w sec tight split">
+        <h2>Similar songs</h2>
+        <ul class="chips">{others.map((s) => <li><a href={`/first-dance-songs/${s.slug}/`}>{s.title}</a></li>)}<li><a href="/first-dance-songs/">All songs</a></li></ul>
+      </div>
+    </section>
+  )}
+  <Faq faqs={faqs} heading={`"${song.title}" questions`} />
+  <BookForm interest="Ask about my song" />
+</Base>
+<style>.sf{max-width:620px}</style>

@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import SongFinder from '../../components/SongFinder.astro';
+import BookForm from '../../components/BookForm.astro';
+import { songs } from '../../data/songs.js';
+import { site } from '../../data/site.js';
+import { crumbsSchema } from '../../data/schema.js';
+
+const path = '/first-dance-songs/';
+const desc = `What dance style fits your first-dance song? A guide to popular wedding songs and the dance that suits each one, from ballroom instructor Enzo Ascari in ${site.city}, NJ.`;
+const groups = [
+  ['threes', 'Songs that count in threes: waltz'],
+  ['fours', 'Slow ballads in fours: rumba or sway'],
+  ['swing', 'Swing songs: foxtrot'],
+  ['latin', 'Latin songs: salsa and bachata'],
+];
+const schema = [
+  {
+    '@type': 'ItemList',
+    name: 'First-dance songs and the dance that fits',
+    itemListElement: songs.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${s.title} by ${s.artist}`, url: `${site.url}/first-dance-songs/${s.slug}/` })),
+  },
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'First-dance songs', href: path }]),
+];
+---
+<Base title="First Dance Songs and the Dance That Fits" description={desc} path={path} schema={schema}>
+  <PageHead
+    crumbs={[{ name: 'First-dance songs' }]}
+    title="What dance fits your first-dance song?"
+    lede="Every song has a rhythm that suits a particular dance. Songs that count in threes suit a waltz, slow ballads suit a rumba or a sway, and swing songs suit a foxtrot. Find your song below, or ask Enzo about one that isn't listed."
+    cta={false}
+  />
+  <SongFinder heading="Look up your song" />
+  {groups.map(([feel, label]) => {
+    const list = songs.filter((s) => s.feel === feel);
+    return list.length > 0 && (
+      <section class="grp">
+        <div class="w sec tight split">
+          <h2>{label}</h2>
+          <ul class="songs">
+            {list.map((s) => (
+              <li><a href={`/first-dance-songs/${s.slug}/`}><b>{s.title}</b><span>{s.artist}</span><i>{s.style}</i></a></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+  <BookForm interest="Ask about my song" heading="Ask Enzo about your song" sub="Send your song and Enzo will tell you which dance fits and how many lessons you'll need. Free, usually within a day." />
+</Base>
+<style>
+.grp+.grp{border-top:1px solid var(--line)}
+.songs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.songs a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.songs a:hover b{color:var(--g)}
+.songs b{font-family:var(--d);font-size:22px;font-weight:500}
+.songs span{color:var(--mute)}
+.songs i{font-style:normal;font-weight:600;color:var(--g);font-size:15px}
+@media(max-width:600px){.songs a{grid-template-columns:minmax(0,1fr) auto}.songs span{grid-row:2}}
+</style>

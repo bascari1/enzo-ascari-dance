@@ -1,0 +1,28 @@
+---
+const steps = [
+  ['3–4 months out', 'Consultation', 'Tell Enzo your song, your venue and how much you have danced. He suggests the style that fits.'],
+  ['Lesson 1', 'Choreography', "A routine built to your song's phrasing and your level, with a dip or lift only if you want one."],
+  ['Lessons 2–5', 'Practice', 'One 45-minute lesson a week, and a video of the routine after each so you can rehearse at home.'],
+  ['Final weeks', 'Polish', 'Rehearse in your shoes and the dress, and get a trimmed song edit and cue notes for your DJ.'],
+  ['Wedding day', 'Your dance', 'Walk onto the floor knowing every step, and enjoy it.'],
+];
+const { heading = 'How your first dance comes together' } = Astro.props;
+---
+<section class="how">
+  <div class="w sec stack" style="gap:40px">
+    <div class="hd"><h2>{heading}</h2><p class="mute">Most couples start two to four months out. Here is the process with Enzo, from the first call to the wedding day.</p></div>
+    <ol class="steps">
+      {steps.map(([when, t, d]) => <li><span class="when">{when}</span><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+  </div>
+</section>
+<style>
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{padding:20px 18px 0 0;display:flex;flex-direction:column;gap:8px;position:relative}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--g)}
+.when{font-size:14px;font-weight:700;color:var(--g)}
+.steps h3{font-size:23px}
+.steps p{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);gap:22px}.steps li{padding:0 0 0 22px}.steps li::before{top:6px;left:-7px}}
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import BookForm from '../../components/BookForm.astro';
+import { celebrations } from '../../data/content.js';
+import { site } from '../../data/site.js';
+import { crumbsSchema } from '../../data/schema.js';
+
+const path = '/celebration-dances/';
+const desc = `Quinceañera vals, sweet 16, bar and bat mitzvah and parent dance choreography in ${site.city}, NJ with Enzo Ascari, ${site.yearsTeaching} years teaching.`;
+---
+<Base title="Celebration Dance Choreography" description={desc} path={path} schema={[crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Celebration dances', href: path }])]}>
+  <PageHead crumbs={[{ name: 'Celebration dances' }]} title="Dances for life's big celebrations" lede={desc} />
+  <section>
+    <div class="w sec">
+      <div class="grid2">
+        {celebrations.map((c) => (
+          <a class="card" href={`/celebration-dances/${c.slug}/`}><h2 class="h3">{c.name}</h2><p class="mute">{c.short}</p><span class="go">Learn more</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <BookForm interest="Quinceañera or celebration dance" />
+</Base>
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.h3{font-size:30px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>

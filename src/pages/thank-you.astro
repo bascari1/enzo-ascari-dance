@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Thank you" description="Your request was sent to Enzo Ascari." path="/thank-you/" noindex>
+  <PageHead title="Thank you. Your request is on its way to Enzo." lede={`He replies ${site.replyTime}. While you wait, look up your song in the first-dance song guide.`} ctaText="Open the song guide" ctaHref="/first-dance-songs/" />
+</Base>

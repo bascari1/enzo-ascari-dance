@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SocialBand from '../components/SocialBand.astro';
+import Faq from '../components/Faq.astro';
+import BookForm from '../components/BookForm.astro';
+import { site, prices } from '../data/site.js';
+import { latinFaqs } from '../data/content.js';
+import { faqSchema, crumbsSchema, serviceSchema } from '../data/schema.js';
+
+const path = '/salsa-bachata-lessons/';
+const desc = `Private salsa, bachata and Latin dance lessons in ${site.city}, NJ with Latin dance master Enzo Ascari. Singles and couples welcome. $${prices.private} per lesson.`;
+const schema = [
+  serviceSchema({ name: 'Salsa and bachata dance lessons', description: desc, path }),
+  faqSchema(latinFaqs),
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Salsa and bachata lessons', href: path }]),
+];
+const styles = [
+  ['Salsa', 'Quick footwork and turns. Lessons start with timing and the basic step, then partner turns.'],
+  ['Bachata', 'Slower and closer, with a side-to-side basic and a hip accent on four. A popular first Latin dance.'],
+  ['Cha-cha', 'A playful triple step that works for many pop and Latin songs.'],
+  ['Rumba', 'The slow, romantic Latin ballroom dance, great for wedding ballads.'],
+];
+---
+<Base title="Salsa & Bachata Lessons in Hamilton, NJ" description={desc} path={path} schema={schema}>
+  <PageHead
+    crumbs={[{ name: 'Salsa and bachata lessons' }]}
+    title="Salsa and bachata lessons with a Latin dance master"
+    lede={`Learn salsa, bachata, cha-cha and rumba in private ${prices.lessonMinutes}-minute lessons with Enzo Ascari in ${site.city}, NJ. Singles, couples and friends are welcome, and lessons are $${prices.private}.`}
+    ctaText="Start with Latin"
+    ctaHref="/contact/?interest=Salsa%20and%20bachata"
+  />
+  <section>
+    <div class="w sec split">
+      <h2>What you can learn</h2>
+      <div class="grid2">{styles.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="mute">{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="w sec split">
+      <h2>Latin for weddings and celebrations</h2>
+      <div class="prose">
+        <p>Many couples start their first dance slow and break into salsa or bachata halfway through. Enzo also choreographs quinceañera surprise dances and Latin numbers for parties.</p>
+        <div class="cta"><a class="btn o" href="/wedding-dance-lessons/">Wedding dance lessons</a><a class="btn o" href="/celebration-dances/quinceanera-vals/">Quinceañera vals</a></div>
+      </div>
+    </div>
+  </section>
+  <SocialBand />
+  <Faq faqs={latinFaqs} heading="Latin dance questions" />
+  <BookForm interest="Salsa and bachata" />
+</Base>
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>

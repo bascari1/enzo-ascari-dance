@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BookForm from '../components/BookForm.astro';
+import { site } from '../data/site.js';
+import { crumbsSchema, ids } from '../data/schema.js';
+
+const path = '/contact/';
+const desc = `Book a free consultation or a dance lesson with Enzo Ascari in ${site.city}, NJ. Wedding first dances, couples lessons, salsa and bachata. Replies ${site.replyTime}.`;
+const schema = [
+  { '@type': 'ContactPage', url: `${site.url}${path}`, about: { '@id': ids.school } },
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Contact', href: path }]),
+];
+---
+<Base title="Book a Dance Lesson" description={desc} path={path} schema={schema}>
+  <PageHead crumbs={[{ name: 'Contact' }]} title="Book a lesson with Enzo" lede={`Tell Enzo about your plans below. He replies ${site.replyTime}, and the first consultation is free.`} cta={false} />
+  <BookForm heading="Your details" sub="The more you share about your song and your date, the better Enzo can plan your first lesson." />
+</Base>

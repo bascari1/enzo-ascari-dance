@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Steps from '../components/Steps.astro';
+import Packages from '../components/Packages.astro';
+import SongFinder from '../components/SongFinder.astro';
+import Faq from '../components/Faq.astro';
+import BookForm from '../components/BookForm.astro';
+import { site, prices } from '../data/site.js';
+import { weddingFaqs, celebrations } from '../data/content.js';
+import { faqSchema, crumbsSchema, serviceSchema } from '../data/schema.js';
+
+const path = '/wedding-dance-lessons/';
+const title = 'Wedding First Dance Lessons in New Jersey';
+const desc = `Custom wedding first dance choreography in ${site.city}, NJ with Enzo Ascari. ${prices.essentials.lessons} lessons from $${prices.essentials.price}, practice videos, DJ song edit. Beginners welcome. Zoom available.`;
+const schema = [
+  serviceSchema({ name: 'Wedding first dance lessons and choreography', description: desc, path }),
+  faqSchema(weddingFaqs),
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Wedding dance lessons', href: path }]),
+];
+---
+<Base title={title} description={desc} path={path} schema={schema}>
+  <PageHead
+    crumbs={[{ name: 'Wedding dance lessons' }]}
+    title="Wedding first dance lessons in New Jersey"
+    lede={`Enzo Ascari choreographs your first dance to your song and teaches it in ${prices.essentials.lessons} or ${prices.signature.lessons} private lessons in ${site.city}, NJ. Packages start at $${prices.essentials.price}, include a practice video after every lesson, and work for couples who have never danced.`}
+    ctaText="Plan your first dance"
+    ctaHref="/contact/?interest=Wedding%20first%20dance"
+  />
+  <section>
+    <div class="w sec split">
+      <h2>What you get</h2>
+      <div class="prose">
+        <ul>
+          <li><b>A routine built for your song.</b> Enzo times every step to your song's phrasing, so the turns land on the music and the dip lands on the last note.</li>
+          <li><b>Steps you can actually do.</b> The routine fits your level. Most couples start with no experience.</li>
+          <li><b>Practice videos.</b> After each lesson you get a video of the routine, so you can rehearse at home between lessons.</li>
+          <li><b>Gown and shoe rehearsal.</b> At least one lesson in your wedding shoes and the dress or a long skirt, so turns are planned around the train.</li>
+          <li><b>DJ-ready music.</b> Signature packages include a trimmed edit of your song and cue notes for your DJ or band.</li>
+          <li><b>50 years of experience.</b> Enzo has taught ballroom and Latin dance for more than five decades and choreographs in waltz, foxtrot, rumba, salsa, bachata and more.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Steps />
+  <Packages heading="Wedding dance packages" />
+  <SongFinder />
+  <section>
+    <div class="w sec tight split">
+      <div class="stack"><h2>More wedding dances</h2><p class="mute">Enzo also teaches the parent dances and wedding party numbers.</p></div>
+      <ul class="chips">
+        <li><a href="/celebration-dances/parent-dances/">Father-daughter and mother-son dances</a></li>
+        <li><a href="/first-dance-songs/">First-dance song guide</a></li>
+        <li><a href="/salsa-bachata-lessons/">Add a salsa or bachata section</a></li>
+      </ul>
+    </div>
+  </section>
+  <Faq faqs={weddingFaqs} heading="Wedding dance questions" />
+  <BookForm />
+</Base>

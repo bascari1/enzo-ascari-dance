@@ -1,0 +1,24 @@
+---
+// Breadcrumbs, H1 and opening answer for inner pages.
+const { crumbs = [], title, lede, cta = true, ctaText = 'Book a consultation', ctaHref = '/contact/' } = Astro.props;
+---
+<section class="ph">
+  <div class="w">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>{crumbs.map((c) => <> / {c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</>)}
+      </nav>
+    )}
+    <div class="in">
+      <h1>{title}</h1>
+      {lede && <p class="lede mute">{lede}</p>}
+      <slot />
+      {cta && <div class="cta"><a class="btn" href={ctaHref}>{ctaText}</a></div>}
+    </div>
+  </div>
+</section>
+<style>
+.ph{border-bottom:1px solid var(--line)}
+.in{display:flex;flex-direction:column;gap:22px;padding-block:40px 64px;max-width:900px}
+.in .lede{max-width:58ch}
+</style>

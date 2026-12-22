@@ -1,0 +1,21 @@
+---
+const { faqs, heading = 'Questions couples ask', alt = true } = Astro.props;
+---
+<section class={alt ? 'alt' : ''} id="faq">
+  <div class="w sec split">
+    <h2>{heading}</h2>
+    <div>
+      {faqs.map(([q, a], i) => (
+        <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 36px 20px 0;font-weight:600;font-size:19px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:26px;color:var(--g)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--mute);max-width:64ch}
+</style>

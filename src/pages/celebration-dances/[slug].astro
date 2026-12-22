@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import BookForm from '../../components/BookForm.astro';
+import { celebrations } from '../../data/content.js';
+import { site, prices } from '../../data/site.js';
+import { crumbsSchema, faqSchema, serviceSchema } from '../../data/schema.js';
+
+export function getStaticPaths() {
+  return celebrations.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const path = `/celebration-dances/${c.slug}/`;
+const desc = `${c.h1} in ${site.city}, NJ with Enzo Ascari, ${site.yearsTeaching} years teaching ballroom and Latin dance. ${c.short}`;
+const faqs = [
+  ['How far ahead should we start?', 'Two to three months ahead is comfortable. Group numbers with several dancers need more rehearsal time than a two-person dance.'],
+  ['How much does it cost?', `Private lessons are $${prices.private} for ${prices.lessonMinutes} minutes. Group rehearsals are quoted based on the number of dancers and sessions.`],
+  ['Where are rehearsals held?', `At Enzo's studio in ${site.city}, NJ. Ask about rehearsing at your venue.`],
+];
+const others = celebrations.filter((x) => x.slug !== c.slug);
+const schema = [
+  serviceSchema({ name: c.h1, description: desc, path }),
+  faqSchema(faqs),
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Celebration dances', href: '/celebration-dances/' }, { name: c.name, href: path }]),
+];
+---
+<Base title={`${c.h1} in ${site.city}, NJ`} description={desc} path={path} schema={schema}>
+  <PageHead crumbs={[{ name: 'Celebration dances', href: '/celebration-dances/' }, { name: c.name }]} title={c.h1} lede={c.intro} ctaHref="/contact/?interest=Quincea%C3%B1era%20or%20celebration%20dance" />
+  <section>
+    <div class="w sec split">
+      <h2>What Enzo teaches</h2>
+      <div class="prose"><ul>{c.points.map((p) => <li>{p}</li>)}</ul></div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="w sec tight split">
+      <h2>Other celebration dances</h2>
+      <ul class="chips">{others.map((o) => <li><a href={`/celebration-dances/${o.slug}/`}>{o.name}</a></li>)}<li><a href="/wedding-dance-lessons/">Wedding first dances</a></li></ul>
+    </div>
+  </section>
+  <Faq faqs={faqs} heading="Questions families ask" alt={false} />
+  <BookForm interest={c.slug === 'parent-dances' ? 'Parent dance' : 'Quinceañera or celebration dance'} />
+</Base>

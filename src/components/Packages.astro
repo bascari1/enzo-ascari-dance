@@ -1,0 +1,49 @@
+---
+import { prices } from '../data/site.js';
+const { heading = 'Wedding dance packages and prices', showMore = true, h = 'h2' } = Astro.props;
+const H = h;
+---
+<section class="pk alt" id="packages">
+  <div class="w sec stack" style="gap:36px">
+    <div class="stack narrow">
+      <H class="h2">{heading}</H>
+      <p class="mute">Every package includes custom choreography to your song, a practice video after each lesson, and a rehearsal in your wedding shoes and gown. Lessons are {prices.lessonMinutes} minutes.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier"><h3>{prices.essentials.name}</h3><p class="pr">${prices.essentials.price} <small>{prices.essentials.lessons} lessons</small></p>
+        <ul><li>Custom choreography to your song</li><li>Practice video after every lesson</li><li>Gown and shoe rehearsal</li></ul>
+        <a class="btn o" href="/contact/?interest=Wedding%20first%20dance">Choose {prices.essentials.name}</a></div>
+      <div class="tier pop"><span class="tag">Most couples choose this</span><h3>{prices.signature.name}</h3><p class="pr">${prices.signature.price} <small>{prices.signature.lessons} lessons</small></p>
+        <ul><li>Everything in {prices.essentials.name}</li><li>Trimmed song edit for your DJ</li><li>Cue notes for your DJ or band</li></ul>
+        <a class="btn" href="/contact/?interest=Wedding%20first%20dance">Choose {prices.signature.name}</a></div>
+      <div class="tier"><h3>Showstopper</h3><p class="pr"><small>Custom quote</small></p>
+        <ul><li>Everything in {prices.signature.name}</li><li>Final rehearsal at your venue</li><li>Your dance filmed by Ascari Digital</li></ul>
+        <a class="btn o" href="/contact/?interest=Wedding%20first%20dance">Ask about Showstopper</a></div>
+    </div>
+    {showMore && (
+      <div class="more">
+        <a href="/couples-dance-lessons/"><b>Couples lessons</b><span>Date nights and anniversaries · ${prices.private}</span></a>
+        <a href="/salsa-bachata-lessons/"><b>Salsa and bachata</b><span>Singles and couples · ${prices.private}</span></a>
+        <a href="/celebration-dances/"><b>Celebration dances</b><span>Quinceañera vals, sweet 16, bar and bat mitzvah</span></a>
+        <a href="/contact/"><b>Lessons on Zoom</b><span>For couples farther away</span></a>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tier{background:var(--bg);border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:14px}
+.tier.pop{border:2px solid var(--g)}
+.tag{font-size:14px;font-weight:700;color:var(--g)}
+.tier h3{font-size:30px}
+.pr{font-family:var(--d);font-size:46px;line-height:1}
+.pr small{font:500 15px 'Hanken Grotesk',sans-serif;color:var(--mute)}
+.tier ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--mute)}
+.tier .btn{margin-top:auto}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.more a{background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:4px;text-decoration:none}
+.more a:hover b{color:var(--g)}
+.more b{font-size:16px}.more span{font-size:15px;color:var(--mute)}
+@media(max-width:960px){.tiers{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>

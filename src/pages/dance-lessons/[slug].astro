@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Packages from '../../components/Packages.astro';
+import Films from '../../components/Films.astro';
+import Faq from '../../components/Faq.astro';
+import BookForm from '../../components/BookForm.astro';
+import { towns } from '../../data/content.js';
+import { site, prices } from '../../data/site.js';
+import { crumbsSchema, faqSchema, serviceSchema } from '../../data/schema.js';
+
+export function getStaticPaths() {
+  return towns.map((town) => ({ params: { slug: town.slug }, props: { town } }));
+}
+const { town } = Astro.props;
+const here = town.slug === 'hamilton-nj';
+const path = `/dance-lessons/${town.slug}/`;
+const where = `${town.name}, NJ`;
+const desc = `Wedding first dance, ballroom and Latin dance lessons for ${where} couples with Enzo Ascari, ${site.yearsTeaching} years teaching. ${here ? 'Studio in Hamilton' : `About ${town.driveMin} minutes from the Hamilton studio`}, Zoom available. From $${prices.essentials.price}.`;
+const faqs = [
+  [`Where are lessons for ${town.name} couples held?`, here ? `At Enzo's studio in ${site.city}, NJ.` : `At Enzo's studio in ${site.city}, NJ, about ${town.driveMin} minutes from ${town.name}. Zoom lessons are available between in-person sessions.`],
+  [`How much are wedding dance lessons near ${town.name}?`, `First-dance packages start at $${prices.essentials.price} for ${prices.essentials.lessons} private lessons with custom choreography. Single private lessons are $${prices.private}.`],
+  ['Do you teach complete beginners?', "Yes. Most of Enzo's wedding couples start with no experience."],
+];
+const nearby = towns.filter((t) => t.slug !== town.slug && (t.county === town.county || Math.abs(t.driveMin - town.driveMin) <= 10)).slice(0, 5);
+const schema = [
+  serviceSchema({ name: `Dance lessons for ${where}`, description: desc, path, area: { '@type': 'City', name: where } }),
+  faqSchema(faqs),
+  crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Where Enzo teaches', href: '/dance-lessons/' }, { name: town.name, href: path }]),
+];
+---
+<Base title={`Wedding & Ballroom Dance Lessons near ${where}`} description={desc} path={path} schema={schema}>
+  <PageHead
+    crumbs={[{ name: 'Where Enzo teaches', href: '/dance-lessons/' }, { name: town.name }]}
+    title={`Wedding and ballroom dance lessons near ${where}`}
+    lede={`Enzo Ascari teaches wedding first dances, ballroom and Latin dance to couples from ${town.name} and across ${town.county} County. ${town.local}`}
+    ctaText="Plan your first dance"
+    ctaHref="/contact/?interest=Wedding%20first%20dance"
+  >
+    <dl class="facts tf">
+      <dt>Studio</dt><dd>{site.city}, NJ{!here && ` · about ${town.driveMin} minutes from ${town.name}`}</dd>
+      <dt>Lessons</dt><dd>Private {prices.lessonMinutes}-minute lessons in person or on Zoom</dd>
+      <dt>Wedding packages</dt><dd>From ${prices.essentials.price} with custom choreography</dd>
+    </dl>
+  </PageHead>
+  <Packages showMore={true} />
+  <Films />
+  {nearby.length > 0 && (
+    <section><div class="w sec tight split"><h2>Also nearby</h2>
+      <ul class="chips">{nearby.map((t) => <li><a href={`/dance-lessons/${t.slug}/`}>{t.name}</a></li>)}</ul></div></section>
+  )}
+  <Faq faqs={faqs} heading={`Questions from ${town.name} couples`} />
+  <BookForm />
+</Base>
+<style>.tf{max-width:640px}</style>

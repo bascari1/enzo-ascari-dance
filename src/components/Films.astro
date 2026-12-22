@@ -1,0 +1,58 @@
+---
+import { films } from '../data/content.js';
+const { heading = 'Five decades on the floor', sub = 'From theatrical stage work in the 1970s to dancing with his students today.' } = Astro.props;
+---
+<section class="films stage" id="films">
+  <div class="w sec">
+    <div class="hd"><h2>{heading}</h2><p class="mute">{sub}</p></div>
+    <div class="reel">
+      {films.map((f) => (
+        <figure class={`f${f.big ? ' big' : ''}`}>
+          <button class="poster" type="button" data-provider={f.provider} data-id={f.id} data-hash={f.hash || ''} aria-label={`Play: ${f.title}`}
+            style={f.provider === 'youtube' ? `background-image:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,.05) 60%),url(https://i.ytimg.com/vi/${f.id}/hqdefault.jpg)` : undefined}>
+            <span class="yr">{f.yr}</span>
+            <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></span>
+          </button>
+          <figcaption><h3>{f.title}</h3><p class="mute">{f.desc}</p><a class="src" href={f.url}>Watch on {f.provider === 'youtube' ? 'YouTube' : 'Vimeo'}</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px;margin-bottom:32px}
+.hd p{max-width:44ch}
+.reel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
+.f.big{grid-row:span 2}
+.f{margin:0;display:flex;flex-direction:column;gap:12px}
+.poster{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:16/9;width:100%;background:#1A1C1B center/cover no-repeat;display:flex;align-items:flex-end;justify-content:space-between;padding:20px;border:1px solid #2A2D2C}
+.f.big .poster{aspect-ratio:auto;flex:1;min-height:340px;background-color:#211D16}
+.poster:focus-visible{outline:2px solid #5FC29E;outline-offset:3px}
+.yr{font-family:var(--d);font-style:italic;font-size:clamp(40px,5.6vw,88px);line-height:.9;color:#F2F2EF;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.f:not(.big) .yr{font-size:clamp(32px,3.4vw,50px)}
+.play{flex:none;width:60px;height:60px;border-radius:50%;background:#F2F2EF;color:#0B0B0C;display:grid;place-items:center;transition:transform .2s}
+.poster:hover .play{transform:scale(1.08)}
+figcaption{display:flex;flex-direction:column;gap:4px}
+figcaption p{font-size:15px}
+.src{font-size:14px;font-weight:600;color:#5FC29E;text-decoration:none}
+.frame{position:relative;aspect-ratio:16/9;width:100%;border:0}
+.f.big .frame{aspect-ratio:auto;flex:1;min-height:340px}
+@media(max-width:860px){.reel{grid-template-columns:minmax(0,1fr)}.f.big{grid-row:auto}.f.big .poster,.f.big .frame{min-height:0;aspect-ratio:16/9}}
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.films .poster').forEach((b) => {
+    b.addEventListener('click', () => {
+      const { provider, id, hash } = b.dataset;
+      const src = provider === 'youtube'
+        ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+        : `https://player.vimeo.com/video/${id}?h=${hash}&autoplay=1`;
+      const f = document.createElement('iframe');
+      f.className = 'frame';
+      f.src = src;
+      f.title = b.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+</script>
