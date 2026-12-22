@@ -10,7 +10,7 @@ const { heading = 'How your first dance comes together' } = Astro.props;
 ---
 <section class="how">
   <div class="w sec stack" style="gap:40px">
-    <div class="hd"><h2>{heading}</h2><p class="mute">Most couples start two to four months out. Here is the process with Enzo, from the first call to the wedding day.</p></div>
+    <div class="hd"><h2>{heading}</h2><p class="mute">Two to four months out is a comfortable time to start. Here is the process with Enzo, from the first call to the wedding day.</p></div>
     <ol class="steps">
       {steps.map(([when, t, d]) => <li><span class="when">{when}</span><h3>{t}</h3><p>{d}</p></li>)}
     </ol>

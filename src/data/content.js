@@ -66,7 +66,7 @@ export const weddingFaqs = [
   ['How far ahead should we start wedding dance lessons?', 'Start two to four months before the wedding. That gives you time to learn the routine at an easy pace, with a few weeks at the end just for practice. Closer dates still work with a shorter routine.'],
   ['How many lessons do we need for a first dance?', 'Most couples need five or six 45-minute lessons for a custom routine. Couples who want a lift, a Latin section or a longer song may want one or two more.'],
   ['How much do wedding dance lessons cost?', 'First-dance packages start at $599 for five lessons with custom choreography and practice videos, or $699 for six. Single private lessons are $95.'],
-  ["We've never danced. Can we still do this?", "Yes. Most of Enzo's wedding couples start with no experience. He builds the routine around your level, so it looks polished without steps you can't do comfortably."],
+  ["We've never danced. Can we still do this?", "Yes. No experience is needed. Enzo builds the routine around your level, so it looks polished without steps you can't do comfortably."],
   ['What dance style fits our song?', "It depends on the song's rhythm. Songs that count in threes suit a waltz, slow ballads in fours suit a rumba or a sway, and swing songs suit a foxtrot. Try the song finder, or send Enzo your song."],
   ['Should we shorten our song?', 'Usually, yes. Most couples dance to about two to two and a half minutes. Signature packages include a trimmed song edit and cue notes for your DJ or band.'],
   ['Can we practice in a wedding dress?', 'Yes, and you should for at least one lesson. Bring the shoes you will wear and the dress or a long skirt, so turns and dips are planned around the gown.'],
@@ -75,7 +75,7 @@ export const weddingFaqs = [
 
 export const couplesFaqs = [
   ["We've never danced together. Where do we start?", 'With one private lesson. Enzo starts with posture, connection and a basic step, so you are dancing together by the end of the first 45 minutes.'],
-  ['Which dance should we learn first?', 'Most couples start with a foxtrot or rumba for slow songs and a cha-cha or salsa for faster ones. Enzo will suggest one based on the music you like.'],
+  ['Which dance should we learn first?', 'A foxtrot or rumba is a good start for slow songs, and a cha-cha or salsa for faster ones. Enzo will suggest one based on the music you like.'],
   ['Can we give lessons as a gift?', 'Yes. Gift certificates for private lessons make an anniversary, holiday or Valentine\'s Day gift. Ask when you book.'],
   ['How much do private lessons cost?', 'Private lessons are $95 for 45 minutes, for a couple or a single dancer.'],
 ];

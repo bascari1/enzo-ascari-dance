@@ -8,7 +8,7 @@ import { films } from '../data/content.js';
 import { crumbsSchema, videoSchema, ids } from '../data/schema.js';
 
 const path = '/about/';
-const desc = `Enzo Ascari has taught ballroom and Latin dance in New Jersey for ${site.yearsTeaching} years. Imperial Society member at its highest rank for ${site.istdYears} years, national competitor and former theatrical performer.`;
+const desc = `Enzo Ascari has taught ballroom and Latin dance in New Jersey for ${site.yearsTeaching} years: Imperial Society member for ${site.istdYears} years, national competitor and stage performer.`;
 const schema = [
   { '@type': 'ProfilePage', url: `${site.url}${path}`, mainEntity: { '@id': ids.enzo } },
   ...films.map(videoSchema),
@@ -16,7 +16,7 @@ const schema = [
 ];
 const rank = site.istdTitle ? `${site.istdTitle} rank` : 'highest rank';
 ---
-<Base title="About Enzo Ascari, Ballroom & Latin Dance Instructor" description={desc} path={path} schema={schema}>
+<Base title="About Enzo Ascari, Dance Instructor" description={desc} path={path} schema={schema}>
   <PageHead crumbs={[{ name: 'About Enzo' }]} title="About Enzo Ascari" lede={desc} cta={false} />
   <section>
     <div class="w sec bio">

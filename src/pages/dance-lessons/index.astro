@@ -7,7 +7,7 @@ import { site } from '../../data/site.js';
 import { crumbsSchema } from '../../data/schema.js';
 
 const path = '/dance-lessons/';
-const desc = `Enzo Ascari travels to couples across ${site.counties.join(', ')} counties, as far south as Cherry Hill, teaching at their home, their venue or a studio nearby. Anyone farther away can take remote lessons on Google Meet.`;
+const desc = `Enzo Ascari teaches dance lessons across ${site.counties.join(', ')} counties, as far south as Cherry Hill, at your home, your venue or a studio nearby, or on Google Meet.`;
 const byCounty = [...new Set(towns.map((t) => t.county))].map((c) => [c, towns.filter((t) => t.county === c)]);
 ---
 <Base title="Where Enzo Teaches" description={desc} path={path} schema={[crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Where Enzo teaches', href: path }])]}>

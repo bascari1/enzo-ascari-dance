@@ -9,7 +9,7 @@ const { heading = 'Five decades on the floor', sub = 'From theatrical stage work
       {films.map((f) => (
         <figure class={`f${f.big ? ' big' : ''}`}>
           <button class="poster" type="button" data-provider={f.provider} data-id={f.id} data-hash={f.hash || ''} aria-label={`Play: ${f.title}`}
-            style={f.provider === 'youtube' ? `background-image:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,.05) 60%),url(https://i.ytimg.com/vi/${f.id}/hqdefault.jpg)` : undefined}>
+            style={`background-image:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.1) 60%),url(${f.provider === 'youtube' ? `https://i.ytimg.com/vi/${f.id}/hqdefault.jpg` : (f.poster || '/enzo-640.jpg')})`}>
             <span class="yr">{f.yr}</span>
             <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></span>
           </button>

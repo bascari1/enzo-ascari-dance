@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props;
 const path = `/celebration-dances/${c.slug}/`;
-const desc = `${c.h1} in central NJ with Enzo Ascari, ${site.yearsTeaching} years teaching ballroom and Latin dance. ${c.short}`;
+const desc = `${c.name} in central NJ with Enzo Ascari, ${site.yearsTeaching} years teaching ballroom and Latin dance. ${c.short}`;
 const faqs = [
   ['How far ahead should we start?', 'Two to three months ahead is comfortable. Group numbers with several dancers need more rehearsal time than a two-person dance.'],
   ['How much does it cost?', `Private lessons are $${prices.private} for ${prices.lessonMinutes} minutes. Group rehearsals are quoted based on the number of dancers and sessions.`],
@@ -25,7 +25,7 @@ const schema = [
   crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Celebration dances', href: '/celebration-dances/' }, { name: c.name, href: path }]),
 ];
 ---
-<Base title={`${c.h1} in Central NJ`} description={desc} path={path} schema={schema}>
+<Base title={`${c.name} in Central NJ`} description={desc} path={path} schema={schema}>
   <PageHead crumbs={[{ name: 'Celebration Dances', href: '/celebration-dances/' }, { name: c.name }]} title={c.h1} lede={c.intro} ctaHref="/contact/?interest=Quincea%C3%B1era%20or%20celebration%20dance" />
   <section>
     <div class="w sec split">

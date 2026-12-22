@@ -6,7 +6,7 @@ import { site } from '../data/site.js';
 import { crumbsSchema, ids } from '../data/schema.js';
 
 const path = '/contact/';
-const desc = `Book a free consultation or a dance lesson with Enzo Ascari, at your home, your venue or a studio near you in central NJ, or on Google Meet. Wedding first dances, couples lessons, salsa and bachata. Replies ${site.replyTime}.`;
+const desc = `Book a free consultation or a dance lesson with Enzo Ascari. Wedding first dances, couples lessons, salsa and bachata, in person in central NJ or on Google Meet.`;
 const schema = [
   { '@type': 'ContactPage', url: `${site.url}${path}`, about: { '@id': ids.school } },
   crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Contact', href: path }]),

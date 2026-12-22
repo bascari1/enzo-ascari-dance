@@ -102,3 +102,10 @@ export const feelText = {
   upbeat: 'This is an upbeat song in fours, so it suits a lively partner dance like a cha-cha or swing, or a fun choreographed routine that gets your guests cheering.',
   latin: 'This song has a Latin rhythm, so it is danced with the steps and hip action of its own style rather than a ballroom routine.',
 };
+
+// "a slow waltz", "an East Coast swing": style written for use mid-sentence.
+export function styleInSentence(style) {
+  const keepCaps = /^(East Coast|Viennese)/.test(style);
+  const s = keepCaps ? style : style.charAt(0).toLowerCase() + style.slice(1);
+  return (/^[aeiou]/i.test(s) ? 'an ' : 'a ') + s;
+}

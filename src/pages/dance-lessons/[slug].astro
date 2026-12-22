@@ -15,11 +15,11 @@ export function getStaticPaths() {
 const { town } = Astro.props;
 const path = `/dance-lessons/${town.slug}/`;
 const where = `${town.name}, NJ`;
-const desc = `Wedding first dance, ballroom and Latin dance lessons in ${where} with Enzo Ascari, ${site.yearsTeaching} years teaching. He comes to your home, your venue or a studio nearby, or teaches on Google Meet. From $${prices.essentials.price}.`;
+const desc = `Wedding, ballroom and Latin dance lessons in ${where} with Enzo Ascari, ${site.yearsTeaching} years teaching. He comes to you. First-dance packages from $${prices.essentials.price}.`;
 const faqs = [
   [`Where are lessons for ${town.name} couples held?`, `Wherever suits you. Enzo comes to your home in ${town.name}, your wedding venue, or a studio he rents nearby. Remote lessons on Google Meet are available too.`],
   [`How much are wedding dance lessons near ${town.name}?`, `First-dance packages start at $${prices.essentials.price} for ${prices.essentials.lessons} private lessons with custom choreography. Single private lessons are $${prices.private}.`],
-  ['Do you teach complete beginners?', "Yes. Most of Enzo's wedding couples start with no experience."],
+  ['Do you teach complete beginners?', 'Yes. No experience is needed. Enzo builds every routine around your level.'],
 ];
 const nearby = [...towns.filter((t) => t.slug !== town.slug && t.county === town.county), ...towns.filter((t) => t.county !== town.county && t.hub)].slice(0, 6);
 const schema = [
@@ -28,7 +28,7 @@ const schema = [
   crumbsSchema([{ name: 'Home', href: '/' }, { name: 'Where Enzo teaches', href: '/dance-lessons/' }, { name: town.name, href: path }]),
 ];
 ---
-<Base title={`Wedding & Ballroom Dance Lessons near ${where}`} description={desc} path={path} schema={schema}>
+<Base title={`Wedding Dance Lessons in ${where}`} description={desc} path={path} schema={schema}>
   <PageHead
     crumbs={[{ name: 'Where Enzo Teaches', href: '/dance-lessons/' }, { name: town.name }]}
     title={`Wedding and ballroom dance lessons near ${where}`}

@@ -4,7 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Packages from '../../components/Packages.astro';
 import Faq from '../../components/Faq.astro';
 import BookForm from '../../components/BookForm.astro';
-import { songs, feelText } from '../../data/songs.js';
+import { songs, feelText, styleInSentence } from '../../data/songs.js';
 import { site, prices } from '../../data/site.js';
 import { crumbsSchema, faqSchema, ids } from '../../data/schema.js';
 
@@ -13,9 +13,9 @@ export function getStaticPaths() {
 }
 const { song } = Astro.props;
 const path = `/first-dance-songs/${song.slug}/`;
-const desc = `How to dance to "${song.title}" by ${song.artist} at your wedding: the best dance style (${song.style.toLowerCase()}), alternatives, and how many lessons you need. From ballroom instructor Enzo Ascari.`;
+const desc = `How to dance to "${song.title}" by ${song.artist} at your wedding: why it suits ${styleInSentence(song.style)}, other options, and how many lessons you need.`;
 const faqs = [
-  [`What dance do you do to "${song.title}"?`, `"${song.title}" by ${song.artist} suits a ${song.style.toLowerCase()}. ${song.alternatives.length ? `It also works as a ${song.alternatives.join(' or ').toLowerCase()}.` : ''}`],
+  [`What dance do you do to "${song.title}"?`, `"${song.title}" by ${song.artist} suits ${styleInSentence(song.style)}. ${song.alternatives.length ? `It also works as ${song.alternatives.map(styleInSentence).join(' or ')}.` : ''}`],
   [`Is "${song.title}" a good first-dance song for beginners?`, song.level === 'Beginner friendly' ? `Yes. Couples with no experience can learn a polished routine to "${song.title}" in about ${prices.essentials.lessons} lessons.` : `Yes, with a little more practice. Most couples learn a routine to "${song.title}" in ${prices.essentials.lessons} to ${prices.signature.lessons} lessons.`],
   [`How long should our first dance to "${song.title}" be?`, 'Most couples dance to a trimmed version of about two to two and a half minutes. Your DJ can fade out at the end of a musical phrase.'],
 ];
@@ -33,11 +33,11 @@ const schema = [
 ];
 const ask = `/contact/?interest=${encodeURIComponent('Ask about my song')}&song=${encodeURIComponent(`${song.title} – ${song.artist}`)}`;
 ---
-<Base title={`How to Dance to ${song.title} by ${song.artist}`} description={desc} path={path} schema={schema} noindex={!song.verified}>
+<Base title={`How to Dance to ${song.title}${song.title.length <= 22 ? ' at Your Wedding' : ''}`} description={desc} path={path} schema={schema} noindex={!song.verified}>
   <PageHead
     crumbs={[{ name: 'First-Dance Songs', href: '/first-dance-songs/' }, { name: song.title }]}
     title={`How to dance to "${song.title}" at your wedding`}
-    lede={`"${song.title}" by ${song.artist} is best danced as a ${song.style.toLowerCase()}. ${feelText[song.feel]}`}
+    lede={`"${song.title}" by ${song.artist} is best danced as ${styleInSentence(song.style)}. ${feelText[song.feel]}`}
     ctaText="Ask Enzo About This Song"
     ctaHref={ask}
   >

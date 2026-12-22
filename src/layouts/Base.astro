@@ -6,7 +6,9 @@ import { towns, celebrations } from '../data/content.js';
 
 const { title, description, path = '/', schema = [], noindex = false, ogImage = '/og.jpg' } = Astro.props;
 const canonical = new URL(path, site.url).href;
-const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
+const fullTitle = path === '/' ? title : `${title} | ${site.person}`;
+// Keep descriptions inside what Google shows (~155 characters), cut at a word.
+const metaDesc = description.length <= 155 ? description : description.slice(0, 154).replace(/[\s,.;:]+\S*$/, '') + '…';
 const graph = { '@context': 'https://schema.org', '@graph': [...baseGraph(), ...schema] };
 const nav = [
   ['Weddings', '/wedding-dance-lessons/'],
@@ -23,14 +25,14 @@ const contactBits = [site.phone, site.email].filter(Boolean);
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{fullTitle}</title>
-  <meta name="description" content={description}>
+  <meta name="description" content={metaDesc}>
   <link rel="canonical" href={canonical}>
   {noindex && <meta name="robots" content="noindex, follow">}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={site.name}>
   <meta property="og:title" content={fullTitle}>
-  <meta property="og:description" content={description}>
+  <meta property="og:description" content={metaDesc}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={new URL(ogImage, site.url).href}>
   <meta name="twitter:card" content="summary_large_image">
