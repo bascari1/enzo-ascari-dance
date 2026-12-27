@@ -55,7 +55,7 @@ export function baseGraph(areaServed = []) {
       name: site.person,
       jobTitle: 'Ballroom and Latin dance instructor',
       image: `${U}/enzo.jpg`,
-      description: `${site.person} has taught ballroom and Latin dance in New Jersey for ${site.yearsTeaching} years. ${istdLine()} for ${site.istdYears} years. National competitor and former theatrical performer.`,
+      description: `${site.person} has taught ballroom and Latin dance in New Jersey for ${site.yearsTeaching} years. ${istdLine()} for ${site.istdYears} years. Placed third at the New England State Championships and second at the Mid-Atlantic State Championships; former theatrical performer.`,
       knowsAbout: ['Wedding first dance choreography', 'Waltz', 'Foxtrot', 'Rumba', 'Cha-cha', 'Salsa', 'Bachata', 'Quinceañera vals'],
       memberOf: { '@type': 'Organization', name: 'Imperial Society of Teachers of Dancing' },
       worksFor: { '@id': ids.school },

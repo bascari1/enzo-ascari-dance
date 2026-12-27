@@ -35,7 +35,7 @@ Turn on email notifications there: **Site configuration → Notifications → Fo
 ## Launch checklist
 
 - [ ] Buy `enzoascaridance.com` (and `enzoascari.com`, redirected) and connect it in Netlify
-- [ ] Fill every `TODO` in `src/data/site.js` (phone, email, address, Imperial Society title)
+- [ ] Fill every `TODO` in `src/data/site.js` (address)
 - [ ] Enzo reviews the song guide and the About text
 - [ ] Set up form email notifications in Netlify
 - [ ] Create or update the Google Business Profile with the exact same name, address and phone

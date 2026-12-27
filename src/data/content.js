@@ -64,7 +64,7 @@ export const films = [
 
 export const weddingFaqs = [
   ['How far ahead should we start wedding dance lessons?', 'Start two to four months before the wedding. That gives you time to learn the routine at an easy pace, with a few weeks at the end just for practice. Closer dates still work with a shorter routine.'],
-  ['How many lessons do we need for a first dance?', 'Most couples need five or six 45-minute lessons for a custom routine. Couples who want a lift, a Latin section or a longer song may want one or two more.'],
+  ['How many lessons do we need for a first dance?', 'Most couples need five or six 45-minute lessons for a custom routine. Couples who want Broadway-style steps, a Latin section or a longer song may want one or two more.'],
   ['How much do wedding dance lessons cost?', 'First-dance packages start at $599 for five lessons with custom choreography and practice videos, or $699 for six. Single private lessons are $95.'],
   ["We've never danced. Can we still do this?", "Yes. No experience is needed. Enzo builds the routine around your level, so it looks polished without steps you can't do comfortably."],
   ['What dance style fits our song?', "It depends on the song's rhythm. Songs that count in threes suit a waltz, slow ballads in fours suit a rumba or a sway, and swing songs suit a foxtrot. Try the song finder, or send Enzo your song."],

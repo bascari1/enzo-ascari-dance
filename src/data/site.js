@@ -13,7 +13,7 @@ export const site = {
   postalCode: '', // TODO
   phone: '(908) 433-2274', // must match the Google Business Profile exactly
   email: 'skip234and1@gmail.com',
-  istdTitle: '', // TODO: his exact Imperial Society rank, e.g. 'Fellow'. Empty shows "highest rank".
+  istdTitle: 'Licentiate', // Imperial Society rank (one below Fellow)
   yearsTeaching: '50+',
   istdYears: 40,
   replyTime: 'within a day',
@@ -46,7 +46,7 @@ export const prices = {
 
 export function istdLine() {
   return site.istdTitle
-    ? `${site.istdTitle}, Imperial Society of Teachers of Dancing`
+    ? `Licentiate member, Imperial Society of Teachers of Dancing`
     : 'Imperial Society of Teachers of Dancing, highest rank';
 }
 
